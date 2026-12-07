@@ -15,7 +15,8 @@ React Hook Form + Zod. CSR SPA.
   Components never import Supabase directly.
 - Server data lives in TanStack Query; local UI state in `useState`.
   No Redux/Zustand in MVP.
-- Shared types live in `src/types/`.
+- Domain types live in `types.ts` inside each feature folder
+  (`src/board/types.ts`, `src/column/types.ts`, `src/card/types.ts`).
 
 ## Conventions
 

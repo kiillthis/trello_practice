@@ -4,7 +4,8 @@ Pet project to practice React, Typescript, HTML/CSS.
 
 The data base schema in Supabase.
 
-```erDiagram
+```mermaid
+erDiagram
     BOARDS ||--o{ COLUMNS : contains
     COLUMNS ||--o{ CARDS : contains
 
