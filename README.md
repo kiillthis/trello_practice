@@ -4,6 +4,10 @@ Pet project to practice React, Typescript, HTML/CSS.
 
 The data base schema in Supabase.
 
+Install:
+npm i @tanstack/react-query
+npm install @supabase/supabase-js
+
 ```mermaid
 erDiagram
     BOARDS ||--o{ COLUMNS : contains
