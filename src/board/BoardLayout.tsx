@@ -15,7 +15,7 @@ function BoardLayout() {
   if (!boards || boards.length === 0) return <EmptyState />;
 
   if (!boardId) {
-    return <Navigate to={`/boards/${boards[0].id}`} />;
+    return <Navigate to={`/boards/${boards[0].id}`} replace={true} />;
   }
 
   return (
