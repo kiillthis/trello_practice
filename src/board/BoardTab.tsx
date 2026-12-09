@@ -5,7 +5,11 @@ export interface BoardTabProps {
 }
 
 function BoardTab({ board }: BoardTabProps) {
-  return <div>{board.title}</div>;
+  return (
+    <>
+      <div>{board.title}</div>
+    </>
+  );
 }
 
 export default BoardTab;
