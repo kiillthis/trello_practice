@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import BoardLayout from "./board/BoardLayout";
 import { BrowserRouter, Route, Routes } from "react-router";
 import NotFound from "./layout/NotFound";
+import Header from "./layout/Header";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,11 +16,12 @@ function App() {
   return (
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>
-        <h1>Header</h1>
+        <Header />
         <Routes>
           <Route path="/boards/:boardId" element={<BoardLayout />} />
           <Route path="/boards" element={<BoardLayout />} />
-          <Route path="/" element={<NotFound />} />
+          <Route path="/" element={<BoardLayout />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </QueryClientProvider>
     </BrowserRouter>

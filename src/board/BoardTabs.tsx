@@ -7,18 +7,13 @@ export interface BoardTabsProps {
 }
 
 function BoardTabs({ boards }: BoardTabsProps) {
-  const params = useParams();
   return (
     <>
-      {!params.boardId ? (
-        <Navigate to={"/boards/" + boards[0].id} />
-      ) : (
-        boards.map((b) => (
-          <NavLink to={"/boards/" + b.id} key={b.id}>
-            <BoardTab board={b} key={b.id} />
-          </NavLink>
-        ))
-      )}
+      {boards.map((b) => (
+        <NavLink to={"/boards/" + b.id} key={b.id}>
+          <BoardTab board={b} />
+        </NavLink>
+      ))}
     </>
   );
 }
