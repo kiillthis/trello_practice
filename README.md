@@ -1,5 +1,7 @@
 # trello_practice
 
+A Trello-like task board built as a pet project to practice React and TypeScript.
+
 ## Tech stack
 
 - **React 19 + TypeScript** (strict) — UI
