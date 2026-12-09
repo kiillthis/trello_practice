@@ -13,8 +13,7 @@ function BoardPage() {
   if (error) return <ErrorMessage />;
   if (isLoading) return <Spinner />;
   if (!columns || columns.length === 0) return <EmptyState />;
-  console.log(columns);
-  if (columns) return <ColumnList columns={columns} />;
+  return <ColumnList columns={columns} />;
 }
 
 export default BoardPage;
