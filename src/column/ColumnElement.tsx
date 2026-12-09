@@ -1,19 +1,19 @@
-import Card from "../card/Card";
+import CardElement from "../card/CardElement";
 import type { Column } from "./types";
 
 export interface ColumnProps {
   column: Column;
 }
 
-function Column({ column }: ColumnProps) {
+function ColumnElement({ column }: ColumnProps) {
   return (
     <ul>
       <li>{column.title}</li>
       {column.cards.map((c) => (
-        <Card card={c} key={c.id} />
+        <CardElement card={c} key={c.id} />
       ))}
     </ul>
   );
 }
 
-export default Column;
+export default ColumnElement;

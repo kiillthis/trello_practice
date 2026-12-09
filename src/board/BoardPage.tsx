@@ -11,8 +11,8 @@ function BoardPage() {
   const { isLoading, data: columns, error } = useColumns(boardId!);
 
   if (error) return <ErrorMessage />;
-  if (!columns || columns.length === 0) return <EmptyState />;
   if (isLoading) return <Spinner />;
+  if (!columns || columns.length === 0) return <EmptyState />;
   console.log(columns);
   if (columns) return <ColumnList columns={columns} />;
 }
