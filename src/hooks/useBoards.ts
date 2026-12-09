@@ -3,7 +3,7 @@ import getBoards from "../api/boards";
 
 export default function useBoards() {
   return useQuery({
-    queryKey: ["board"],
+    queryKey: ["boards"],
     queryFn: getBoards,
   });
 }

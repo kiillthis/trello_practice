@@ -1,5 +1,9 @@
 import BoardTab from "./BoardTab";
-import type { BoardTabsProps } from "./types";
+import type { Board } from "./types";
+
+export interface BoardTabsProps {
+  boards: Board[];
+}
 
 function BoardTabs({ boards }: BoardTabsProps) {
   return (

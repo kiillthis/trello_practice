@@ -1,5 +1,3 @@
-//import type { Board } from "./types";
-
 import useBoards from "../hooks/useBoards";
 import ErrorMessage from "../ui/ErrorMessage";
 import Spinner from "../ui/Spinner";

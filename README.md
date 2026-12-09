@@ -1,12 +1,21 @@
 # trello_practice
 
-Pet project to practice React, Typescript, HTML/CSS.
+A Trello-like task board built as a pet project to practice React and TypeScript.
 
-The data base schema in Supabase.
+## Tech stack
 
-Install:
-npm i @tanstack/react-query
-npm install @supabase/supabase-js
+- **React 19 + TypeScript** (strict) — UI
+- **Vite** — dev server and build
+- **TanStack Query** — server state: fetching, caching, loading and error states
+- **Supabase** — PostgreSQL database and API
+- **CSS Modules** — component-scoped styles
+
+## Getting started
+
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in your Supabase URL and key
+3. Run `supabase/migrations/*.sql` and `supabase/seed.sql` in the Supabase SQL Editor
+4. `npm run dev`
 
 ```mermaid
 erDiagram
