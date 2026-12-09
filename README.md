@@ -1,3 +1,5 @@
+# trello_practice
+
 ## Tech stack
 
 - **React 19 + TypeScript** (strict) — UI

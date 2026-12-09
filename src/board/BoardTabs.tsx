@@ -1,6 +1,10 @@
 import BoardTab from "./BoardTab";
 import type { Board } from "./types";
 
+export interface BoardTabsProps {
+  boards: Board[];
+}
+
 function BoardTabs({ boards }: BoardTabsProps) {
   return (
     <div>
@@ -12,7 +16,3 @@ function BoardTabs({ boards }: BoardTabsProps) {
 }
 
 export default BoardTabs;
-
-export interface BoardTabsProps {
-  boards: Board[];
-}
