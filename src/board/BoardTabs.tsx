@@ -1,3 +1,4 @@
+import { NavLink } from "react-router";
 import BoardTab from "./BoardTab";
 import type { Board } from "./types";
 
@@ -7,11 +8,13 @@ export interface BoardTabsProps {
 
 function BoardTabs({ boards }: BoardTabsProps) {
   return (
-    <div>
+    <>
       {boards.map((b) => (
-        <BoardTab board={b} key={b.id} />
+        <NavLink to={`/boards/${b.id}`} key={b.id}>
+          <BoardTab board={b} />
+        </NavLink>
       ))}
-    </div>
+    </>
   );
 }
 
