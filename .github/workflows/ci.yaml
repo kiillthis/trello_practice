@@ -1,8 +1,7 @@
-# A name for our Workflow
-name: Build and Deploy React App
+name: Build React App
 
 on:
-  push:
+  pull_request:
     branches:
       - dev
 jobs:
@@ -10,11 +9,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v2
+        uses: actions/checkout@v6
       - name: Set Up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: 27
+          node-version: 26
       - name: Install Dependencies
         run: npm ci
       - name: Checks the code against the lint rules
