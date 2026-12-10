@@ -1,6 +1,10 @@
 import ColumnElement from "./ColumnElement";
 import type { Column } from "./types";
 
+export interface ColumnListProps {
+  columns: Column[];
+}
+
 function ColumnList({ columns }: ColumnListProps) {
   return (
     <>
@@ -9,10 +13,6 @@ function ColumnList({ columns }: ColumnListProps) {
       ))}
     </>
   );
-}
-
-export interface ColumnListProps {
-  columns: Column[];
 }
 
 export default ColumnList;

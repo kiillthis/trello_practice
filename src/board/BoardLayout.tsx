@@ -19,9 +19,8 @@ function BoardLayout() {
     return <Navigate to={`/boards/${boards[0].id}`} replace={true} />;
   }
 
-  const boardExists = Array.from(boards, (b) => b.id).includes(boardId);
+  const boardExists = boards.find((b) => b.id === boardId);
 
-  console.log(boardExists);
   return (
     <>
       <BoardTabs boards={boards} />

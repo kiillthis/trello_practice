@@ -8,7 +8,7 @@ import Spinner from "../ui/Spinner";
 function BoardPage() {
   const { boardId } = useParams();
 
-  const { isLoading, data: columns, error } = useColumns(boardId!);
+  const { isLoading, data: columns, error } = useColumns(boardId as string);
 
   if (error) return <ErrorMessage />;
   if (isLoading) return <Spinner />;
