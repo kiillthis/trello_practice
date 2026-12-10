@@ -9,7 +9,7 @@ export interface ColumnProps {
 function ColumnElement({ column }: ColumnProps) {
   return (
     <div className={styles.columnElement}>
-      <h3>{column.title}</h3>
+      <p>{column.title}</p>
       <CardList cardList={column.cards} />
     </div>
   );
