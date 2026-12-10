@@ -7,11 +7,11 @@ export interface CardListProps {
 
 function CardList({ cardList }: CardListProps) {
   return (
-    <div>
+    <ul>
       {cardList.map((c) => (
         <CardElement card={c} key={c.id} />
       ))}
-    </div>
+    </ul>
   );
 }
 
