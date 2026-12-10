@@ -19,12 +19,12 @@ function BoardLayout() {
     return <Navigate to={`/boards/${boards[0].id}`} replace={true} />;
   }
 
-  const boardExists = boards.find((b) => b.id === boardId);
+  const boardExists = boards.some((b) => b.id === boardId);
 
   return (
     <>
       <BoardTabs boards={boards} />
-      {boardExists ? <BoardPage /> : <NotFound />}
+      {boardExists ? <BoardPage boardId={boardId} /> : <NotFound />}
     </>
   );
 }
