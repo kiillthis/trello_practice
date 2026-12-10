@@ -3,7 +3,10 @@
   --column-color: #0d45ff;
   --card-color: rgb(37, 110, 255);
   --border-radius: 16px;
-  --text--color: rgb(143, 181, 255);
+  --text-color: rgb(143, 181, 255);
+  --space-s: 4;
+  --space-m: 12;
+  --space-l: 20;
 }
 *,
 *::before,
@@ -25,9 +28,9 @@ canvas {
   display: block;
   max-width: 100%;
 }
-form input,
-form label,
-form button {
+
+input,
+button {
   font-family: inherit;
 }
 
