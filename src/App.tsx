@@ -3,6 +3,7 @@ import BoardLayout from "./board/BoardLayout";
 import { BrowserRouter, Route, Routes } from "react-router";
 import NotFound from "./layout/NotFound";
 import Header from "./layout/Header";
+import "../App.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {
