@@ -5,7 +5,7 @@ export interface CardProps {
 }
 
 function CardElement({ card }: CardProps) {
-  return <div>{card.title}</div>;
+  return <li>{card.title}</li>;
 }
 
 export default CardElement;

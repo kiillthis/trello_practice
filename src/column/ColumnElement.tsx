@@ -7,12 +7,14 @@ export interface ColumnProps {
 
 function ColumnElement({ column }: ColumnProps) {
   return (
-    <ul>
-      <li>{column.title}</li>
-      {column.cards.map((c) => (
-        <CardElement card={c} key={c.id} />
-      ))}
-    </ul>
+    <div>
+      <h3>{column.title}</h3>
+      <ul>
+        {column.cards.map((c) => (
+          <CardElement card={c} key={c.id} />
+        ))}
+      </ul>
+    </div>
   );
 }
 
