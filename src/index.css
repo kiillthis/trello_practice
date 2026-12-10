@@ -1,20 +1,21 @@
 :root {
-  --page-color: #2c8fff;
+  --page-color: #81bcff;
   --column-color: #0d45ff;
   --card-color: rgb(37, 110, 255);
   --border-radius: 16px;
+  --text--color: rgb(143, 181, 255);
 }
 *,
 *::before,
 *::after {
   box-sizing: border-box;
   margin: 0;
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 body {
-  font-size: 16px;
+  font-size: 1em;
   line-height: 1.5;
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
 
 img,
@@ -22,18 +23,18 @@ svg,
 video,
 canvas {
   display: block;
-  width: 100%;
+  max-width: 100%;
 }
-form,
-button {
+form input,
+form label,
+form button {
   font-family: inherit;
 }
-button {
-  cursor: pointer;
-}
+
 button {
   background: none;
   border: 0;
+  cursor: pointer;
 }
 
 ul,
