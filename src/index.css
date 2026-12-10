@@ -4,9 +4,9 @@
   --card-color: rgb(37, 110, 255);
   --border-radius: 16px;
   --text-color: rgb(143, 181, 255);
-  --space-s: 4;
-  --space-m: 12;
-  --space-l: 20;
+  --space-s: 4px;
+  --space-m: 12px;
+  --space-l: 20px;
 }
 *,
 *::before,
@@ -30,7 +30,9 @@ canvas {
 }
 
 input,
-button {
+button,
+textarea,
+select {
   font-family: inherit;
 }
 
