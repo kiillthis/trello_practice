@@ -1,5 +1,6 @@
-import CardElement from "../card/CardElement";
+import CardList from "../card/CardList";
 import type { Column } from "./types";
+import styles from "./ColumnElement.module.css";
 
 export interface ColumnProps {
   column: Column;
@@ -7,13 +8,9 @@ export interface ColumnProps {
 
 function ColumnElement({ column }: ColumnProps) {
   return (
-    <div>
+    <div className={styles.columnElement}>
       <h3>{column.title}</h3>
-      <ul>
-        {column.cards.map((c) => (
-          <CardElement card={c} key={c.id} />
-        ))}
-      </ul>
+      <CardList cardList={column.cards} />
     </div>
   );
 }

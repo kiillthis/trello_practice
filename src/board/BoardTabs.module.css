@@ -1,0 +1,28 @@
+.activeTabBoard {
+  background-color: rgb(23, 221, 208);
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+}
+.disabledTabBoard {
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+}
+
+.activeTabBoard:hover {
+  background-color: rgb(20, 187, 176);
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+}
+.disabledTabBoard:hover {
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+  background-color: rgb(11, 112, 105);
+}
+
+.boardTabs {
+  display: flex;
+  gap: 10px;
+  width: fit-content;
+  margin-bottom: 5rem;
+  background-color: antiquewhite;
+}

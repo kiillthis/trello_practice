@@ -1,0 +1,11 @@
+.card {
+  background-color: green;
+  margin-bottom: 20px;
+  border-radius: var(--border-radius);
+}
+
+.card:hover {
+  background-color: rgb(5, 233, 5);
+  margin-bottom: 20px;
+  border-radius: var(--border-radius);
+}

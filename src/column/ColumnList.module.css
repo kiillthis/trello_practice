@@ -1,0 +1,6 @@
+.columnList {
+  display: flex;
+  justify-content: flex-start;
+  background-color: azure;
+  gap: 24px;
+}

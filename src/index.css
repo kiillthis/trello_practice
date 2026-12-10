@@ -64,3 +64,8 @@ h6,
 p {
   overflow-wrap: break-word;
 }
+
+header {
+  display: flex;
+  justify-content: center;
+}
