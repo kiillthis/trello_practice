@@ -3,7 +3,7 @@
   --column-color: #0d45ff;
   --card-color: rgb(37, 110, 255);
   --border-radius: 16px;
-  --text-color: rgb(143, 181, 255);
+  --text-color: #0b1f44;
   --space-s: 4px;
   --space-m: 12px;
   --space-l: 20px;
@@ -19,6 +19,8 @@ body {
   font-size: 1em;
   line-height: 1.5;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  background-color: var(--page-color);
+  color: var(--text-color);
 }
 
 img,
