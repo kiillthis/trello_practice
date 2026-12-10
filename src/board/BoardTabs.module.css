@@ -3,19 +3,15 @@
   border-radius: var(--border-radius);
   padding: var(--space-m);
 }
-.disabledTabBoard {
+.inactiveTabBoard {
   border-radius: var(--border-radius);
   padding: var(--space-m);
 }
 
 .activeTabBoard:hover {
   background-color: rgb(20, 187, 176);
-  border-radius: var(--border-radius);
-  padding: var(--space-m);
 }
-.disabledTabBoard:hover {
-  border-radius: var(--border-radius);
-  padding: var(--space-m);
+.inactiveTabBoard:hover {
   background-color: rgb(11, 112, 105);
 }
 

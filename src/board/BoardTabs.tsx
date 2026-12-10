@@ -15,7 +15,7 @@ function BoardTabs({ boards }: BoardTabsProps) {
           to={`/boards/${b.id}`}
           key={b.id}
           className={({ isActive }) =>
-            isActive ? styles.activeTabBoard : styles.disabledTabBoard
+            isActive ? styles.activeTabBoard : styles.inactiveTabBoard
           }
         >
           <BoardTab board={b} />
