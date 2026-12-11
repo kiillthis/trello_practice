@@ -17,8 +17,7 @@
 
 .boardTabs {
   display: flex;
-  gap: 10px;
-  width: fit-content;
-  margin-bottom: 5rem;
-  background-color: antiquewhite;
+  background-color: rgb(154, 121, 78);
+  padding: var(--space-l);
+  gap: var(--space-l);
 }

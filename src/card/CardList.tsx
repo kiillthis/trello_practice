@@ -1,5 +1,7 @@
+import AddCard from "./AddCard";
 import CardElement from "./CardElement";
 import type { Card } from "./types";
+import styles from "./CardList.module.css";
 
 export interface CardListProps {
   cardList: Card[];
@@ -7,10 +9,11 @@ export interface CardListProps {
 
 function CardList({ cardList }: CardListProps) {
   return (
-    <ul>
+    <ul className={styles.cardList}>
       {cardList.map((c) => (
         <CardElement card={c} key={c.id} />
       ))}
+      <AddCard />
     </ul>
   );
 }

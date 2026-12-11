@@ -3,6 +3,7 @@ import BoardLayout from "./board/BoardLayout";
 import { BrowserRouter, Route, Routes } from "react-router";
 import NotFound from "./layout/NotFound";
 import Header from "./layout/Header";
+import Footer from "./layout/Footer";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -23,6 +24,7 @@ function App() {
           <Route path="/" element={<BoardLayout />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
       </QueryClientProvider>
     </BrowserRouter>
   );

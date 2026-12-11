@@ -1,6 +1,7 @@
 .card {
   background-color: green;
   border-radius: var(--border-radius);
+  padding: var(--space-m);
 }
 
 .card:hover {

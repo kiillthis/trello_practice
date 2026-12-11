@@ -1,3 +1,6 @@
 .columnElement {
-  width: 200px;
+  width: 256px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
 }

@@ -1,6 +1,7 @@
 import CardList from "../card/CardList";
 import type { Column } from "./types";
 import styles from "./ColumnElement.module.css";
+import EditableTitle from "../ui/EditableTitle";
 
 export interface ColumnProps {
   column: Column;
@@ -9,7 +10,7 @@ export interface ColumnProps {
 function ColumnElement({ column }: ColumnProps) {
   return (
     <div className={styles.columnElement}>
-      <p>{column.title}</p>
+      <EditableTitle title={column.title} />
       <CardList cardList={column.cards} />
     </div>
   );
