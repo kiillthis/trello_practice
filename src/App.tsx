@@ -18,12 +18,14 @@ function App() {
     <BrowserRouter>
       <QueryClientProvider client={queryClient}>
         <Header />
-        <Routes>
-          <Route path="/boards/:boardId" element={<BoardLayout />} />
-          <Route path="/boards" element={<BoardLayout />} />
-          <Route path="/" element={<BoardLayout />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <main>
+          <Routes>
+            <Route path="/boards/:boardId" element={<BoardLayout />} />
+            <Route path="/boards" element={<BoardLayout />} />
+            <Route path="/" element={<BoardLayout />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
         <Footer />
       </QueryClientProvider>
     </BrowserRouter>

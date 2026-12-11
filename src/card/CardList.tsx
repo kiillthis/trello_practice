@@ -1,4 +1,3 @@
-import AddCard from "./AddCard";
 import CardElement from "./CardElement";
 import type { Card } from "./types";
 import styles from "./CardList.module.css";
@@ -13,7 +12,6 @@ function CardList({ cardList }: CardListProps) {
       {cardList.map((c) => (
         <CardElement card={c} key={c.id} />
       ))}
-      <AddCard />
     </ul>
   );
 }

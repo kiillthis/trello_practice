@@ -23,10 +23,10 @@ function BoardLayout() {
   const boardExists = boards.some((b) => b.id === boardId);
 
   return (
-    <main className={styles.boardLayout}>
+    <div className={styles.boardLayout}>
       <BoardTabs boards={boards} />
       {boardExists ? <BoardPage boardId={boardId} /> : <NotFound />}
-    </main>
+    </div>
   );
 }
 
