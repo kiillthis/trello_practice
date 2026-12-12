@@ -1,5 +1,9 @@
 function Header() {
-  return <div></div>;
+  return (
+    <header>
+      <h1>Trello Practice</h1>
+    </header>
+  );
 }
 
 export default Header;

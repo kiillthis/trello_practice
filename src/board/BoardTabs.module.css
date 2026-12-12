@@ -1,0 +1,22 @@
+.activeTabBoard {
+  background-color: var(--board-tab-color-active);
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+}
+.inactiveTabBoard {
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+  color: var(--light-text-color);
+}
+
+.inactiveTabBoard:hover {
+  background-color: var(--board-tab-color-hover);
+  color: var(--dark-text-color);
+}
+
+.boardTabs {
+  display: flex;
+  background-color: var(--panel-tabs-color);
+  padding: var(--space-l);
+  gap: var(--space-l);
+}

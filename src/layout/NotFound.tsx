@@ -1,5 +1,5 @@
 function NotFound() {
-  return <div></div>;
+  return <div>Not found</div>;
 }
 
 export default NotFound;

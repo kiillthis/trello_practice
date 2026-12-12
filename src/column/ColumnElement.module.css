@@ -1,0 +1,11 @@
+.columnElement {
+  flex-basis: var(--column-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  background-color: var(--column-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-l);
+  max-height: 100%;
+}

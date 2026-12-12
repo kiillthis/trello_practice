@@ -1,0 +1,8 @@
+.addCard {
+  padding: var(--space-m);
+  border-radius: var(--border-radius);
+}
+
+.addCard:hover {
+  background-color: var(--add-card-hover);
+}
