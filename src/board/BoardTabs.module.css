@@ -4,7 +4,6 @@
   padding: var(--space-m);
 }
 .inactiveTabBoard {
-  background-color: var(--board-tab-color);
   border-radius: var(--border-radius);
   padding: var(--space-m);
   color: var(--light-text-color);

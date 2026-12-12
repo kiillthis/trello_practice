@@ -10,7 +10,6 @@
   --header-color: #330085;
 
   --panel-tabs-color: #491a94;
-  --board-tab-color: none;
   --board-tab-color-hover: #9553ff;
   --board-tab-color-active: #df53ff;
 
@@ -20,7 +19,6 @@
 
   --card-color: white;
   --card-border-hover: rgb(55, 55, 247);
-  --add-color: none;
   --add-card-hover: #965edc;
 
   --card-border-width: 2px;
@@ -41,6 +39,8 @@ body {
   font-family:
     "Segoe UI", "Roboto", "Noto Sans", "Ubuntu", "Droid Sans", "Helvetica Neue",
     sans-serif;
+  color: var(--dark-text-color);
+  background-color: var(--board-color);
 }
 
 img,
