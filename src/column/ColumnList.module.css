@@ -2,4 +2,5 @@
   display: flex;
   gap: var(--space-l);
   padding: var(--space-l);
+  align-items: flex-start;
 }
