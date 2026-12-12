@@ -1,9 +1,10 @@
 .card {
-  background-color: green;
+  background-color: var(--card-color);
   border-radius: var(--border-radius);
   padding: var(--space-m);
 }
 
 .card:hover {
-  background-color: rgb(5, 233, 5);
+  outline: var(--card-border-width) solid var(--card-border-hover);
+  outline-offset: var(--card-border-offset);
 }
