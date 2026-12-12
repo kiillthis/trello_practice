@@ -1,5 +1,8 @@
-import CardElement from "../card/CardElement";
+import CardList from "../card/CardList";
 import type { Column } from "./types";
+import styles from "./ColumnElement.module.css";
+import EditableTitle from "../ui/EditableTitle";
+import AddCard from "../card/AddCard";
 
 export interface ColumnProps {
   column: Column;
@@ -7,13 +10,10 @@ export interface ColumnProps {
 
 function ColumnElement({ column }: ColumnProps) {
   return (
-    <div>
-      <h3>{column.title}</h3>
-      <ul>
-        {column.cards.map((c) => (
-          <CardElement card={c} key={c.id} />
-        ))}
-      </ul>
+    <div className={styles.columnElement}>
+      <EditableTitle title={column.title} />
+      <CardList cardList={column.cards} />
+      <AddCard />
     </div>
   );
 }
