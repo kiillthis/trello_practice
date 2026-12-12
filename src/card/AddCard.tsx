@@ -12,15 +12,15 @@ interface NewCardProps {
 function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
   const [isChosen, setIsChosen] = useState(false);
   const { mutate } = useNewCardCreation(boardId);
-  const title = useRef<HTMLInputElement>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
 
   function addCard() {
-    if (!title || !title.current) {
+    if (!titleRef || !titleRef.current) {
       return;
     }
     const toAddCard: NewCard = {
       card: {
-        title: title?.current.value,
+        title: titleRef?.current.value,
         position: lastPosition + 1,
       },
 
@@ -41,7 +41,7 @@ function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
     >
       {isChosen ? (
         <>
-          <input ref={title} />
+          <input ref={titleRef} />
           <button>+</button>
         </>
       ) : (
