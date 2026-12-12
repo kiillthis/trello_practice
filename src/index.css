@@ -40,7 +40,6 @@ body {
     "Segoe UI", "Roboto", "Noto Sans", "Ubuntu", "Droid Sans", "Helvetica Neue",
     sans-serif;
   color: var(--dark-text-color);
-  background-color: var(--board-color);
 }
 
 img,

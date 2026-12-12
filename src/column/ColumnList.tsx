@@ -10,7 +10,11 @@ function ColumnList({ columns }: ColumnListProps) {
   return (
     <div className={styles.columnList}>
       {columns.map((c) => (
-        <ColumnElement column={c} key={c.id} />
+        <>
+          <ColumnElement column={c} key={c.id} />
+          <ColumnElement column={c} key={c.id} />
+          <ColumnElement column={c} key={c.id} />
+        </>
       ))}
     </div>
   );
