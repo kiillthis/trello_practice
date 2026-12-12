@@ -3,13 +3,13 @@ import styles from "./AddCard.module.css";
 import useNewCardCreation from "../hooks/useNewCardCreation";
 import type { NewCard } from "../api/cards";
 
-interface NewCardPositioning {
+interface NewCardProps {
   columnId: string;
   lastPosition: number;
   boardId: string;
 }
 
-function AddCard({ columnId, lastPosition, boardId }: NewCardPositioning) {
+function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
   const [isChosen, setIsChosen] = useState(false);
   const { mutate } = useNewCardCreation(boardId);
   const title = useRef<HTMLInputElement>(null);
