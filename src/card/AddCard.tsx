@@ -1,25 +1,26 @@
 import { useRef, useState } from "react";
 import styles from "./AddCard.module.css";
-import useNewCardCreations from "../hooks/useNewCardCreation";
+import useNewCardCreation from "../hooks/useNewCardCreation";
 import type { NewCard } from "../api/cards";
 
-function AddCard({
-  columnId,
-  lastPosition,
-  boardId,
-}: {
+interface NewCardPositioning {
   columnId: string;
   lastPosition: number;
   boardId: string;
-}) {
-  const [isChosen, setIsChosen] = useState(false);
-  const [mutate] = useNewCardCreations(boardId);
-  const title = useRef(null);
+}
 
-  function addCard(title, columnId) {
+function AddCard({ columnId, lastPosition, boardId }: NewCardPositioning) {
+  const [isChosen, setIsChosen] = useState(false);
+  const { mutate } = useNewCardCreation(boardId);
+  const title = useRef<HTMLInputElement>(null);
+
+  function addCard() {
+    if (!title || !title.current) {
+      return;
+    }
     const toAddCard: NewCard = {
       card: {
-        title: title.current.value,
+        title: title?.current.value,
         position: lastPosition + 1,
       },
 
@@ -30,16 +31,23 @@ function AddCard({
   }
 
   return (
-    <div onClick={() => setIsChosen(true)} className={styles.addCard}>
+    <form
+      onClick={() => setIsChosen(true)}
+      onSubmit={(e) => {
+        e.preventDefault();
+        addCard();
+      }}
+      className={styles.addCard}
+    >
       {isChosen ? (
         <>
-          <input name="Enter card name" ref={title} />
-          <button onClick={() => addCard(title, columnId)}>+</button>
+          <input ref={title} />
+          <button>+</button>
         </>
       ) : (
         "Add card"
       )}
-    </div>
+    </form>
   );
 }
 

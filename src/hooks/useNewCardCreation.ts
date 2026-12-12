@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCard } from "../api/cards";
 
-export default function useNewCardCreations(boardId: string) {
+export default function useNewCardCreation(boardId: string) {
   const queryCLient = useQueryClient();
-  const { mutate } = useMutation({
+  const hook = useMutation({
     mutationFn: createCard,
     onSuccess: () => {
       console.log("New card created");
@@ -14,5 +14,5 @@ export default function useNewCardCreations(boardId: string) {
     },
   });
 
-  return [mutate];
+  return hook;
 }
