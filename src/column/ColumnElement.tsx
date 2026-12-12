@@ -6,14 +6,19 @@ import AddCard from "../card/AddCard";
 
 export interface ColumnProps {
   column: Column;
+  boardId: string;
 }
 
-function ColumnElement({ column }: ColumnProps) {
+function ColumnElement({ column, boardId }: ColumnProps) {
   return (
     <div className={styles.columnElement}>
       <EditableTitle title={column.title} />
       <CardList cardList={column.cards} />
-      <AddCard />
+      <AddCard
+        columnId={column.id}
+        lastPosition={column.cards.length}
+        boardId={boardId}
+      />
     </div>
   );
 }
