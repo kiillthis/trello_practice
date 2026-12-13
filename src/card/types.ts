@@ -1,7 +1,7 @@
 export interface Card {
-  id: string | null;
+  id: string;
   title: string;
-  description?: string | null;
+  description: string | null;
   due_date?: string | null;
   position: number;
   created_at: string;

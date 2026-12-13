@@ -15,12 +15,12 @@ function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
   const titleRef = useRef<HTMLInputElement>(null);
 
   function addCard() {
-    if (!titleRef || !titleRef.current) {
+    if (titleRef && titleRef.current && !titleRef.current.value.trim()) {
       return;
     }
     const toAddCard: NewCard = {
       card: {
-        title: titleRef?.current.value,
+        title: titleRef!.current!.value,
         position: lastPosition + 1,
       },
 
@@ -36,6 +36,8 @@ function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
       onSubmit={(e) => {
         e.preventDefault();
         addCard();
+        titleRef!.current!.value = "";
+        setIsChosen(false);
       }}
       className={styles.addCard}
     >
@@ -45,7 +47,7 @@ function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
           <button>+</button>
         </>
       ) : (
-        "Add card"
+        <button>Add card</button>
       )}
     </form>
   );
