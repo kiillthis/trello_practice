@@ -1,0 +1,32 @@
+import { describe, expect, test } from "vitest";
+import calculateNewCardPosition from "../utils/calculateNewCardPosition";
+import type { Card } from "../card/types";
+
+describe("calculateNewCardPosition", () => {
+  const card: Card = {
+    id: "12312323",
+    title: "A new card",
+    description: null,
+    due_date: null,
+    position: 20,
+    created_at: "date",
+    updated_at: "date",
+  };
+  const card2 = { ...card, position: 25 };
+  const card3 = { ...card, position: 30 };
+  const cardsEmpty: Card[] = [];
+  const cardsOneElement: Card[] = [card];
+  const unsortedFewCards: Card[] = [card, card3, card2];
+
+  test("Position for a new card to empty list", () => {
+    expect(calculateNewCardPosition(cardsEmpty)).toBe(0);
+  });
+
+  test("Position for a new card to list with one card", () => {
+    expect(calculateNewCardPosition(cardsOneElement)).toBe(21);
+  });
+
+  test("Position for a new card to list with unsorted cards", () => {
+    expect(calculateNewCardPosition(unsortedFewCards)).toBe(31);
+  });
+});

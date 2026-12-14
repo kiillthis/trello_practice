@@ -3,6 +3,7 @@ import type { Column } from "./types";
 import styles from "./ColumnElement.module.css";
 import EditableTitle from "../ui/EditableTitle";
 import AddCard from "../card/AddCard";
+import calculateNewCardPosition from "../utils/calculateNewCardPosition";
 
 export interface ColumnProps {
   column: Column;
@@ -16,11 +17,7 @@ function ColumnElement({ column, boardId }: ColumnProps) {
       <CardList cardList={column.cards} />
       <AddCard
         columnId={column.id}
-        lastPosition={
-          column.cards.length !== 0
-            ? column.cards[column.cards.length - 1].position
-            : 0
-        }
+        newPosition={calculateNewCardPosition(column.cards)}
         boardId={boardId}
       />
     </div>

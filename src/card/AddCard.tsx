@@ -5,11 +5,11 @@ import type { NewCard } from "../api/cards";
 
 interface AddCardProps {
   columnId: string;
-  lastPosition: number;
+  newPosition: number;
   boardId: string;
 }
 
-function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
+function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
   const [isChosen, setIsChosen] = useState(false);
   const { mutate } = useNewCardCreation(boardId);
   const titleRef = useRef<HTMLInputElement>(null);
@@ -23,7 +23,7 @@ function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
     const toAddCard: NewCard = {
       card: {
         title: inputText,
-        position: lastPosition + 1,
+        position: newPosition,
       },
 
       columnId,
