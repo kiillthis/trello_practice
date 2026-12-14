@@ -1,11 +1,7 @@
-import type { Card } from "../card/types";
-
-export default function calculateNewCardPosition(cards: Card[]): number {
-  return cards.length !== 0
-    ? cards.reduce((previousValue, currentValue) =>
-        currentValue.position > previousValue.position
-          ? currentValue
-          : previousValue,
-      ).position + 1
+export default function calculateNewCardPosition(elements: number[]) {
+  return elements.length !== 0
+    ? elements.reduce((previousValue, currentValue) =>
+        currentValue > previousValue ? currentValue : previousValue,
+      ) + 1
     : 0;
 }

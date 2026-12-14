@@ -1,0 +1,10 @@
+.addNewColumn {
+  background-color: var(--column-color);
+  width: var(--column-width);
+  padding: var(--space-m);
+  border-radius: var(--border-radius);
+}
+
+.addNewColumn:hover {
+  background-color: var(--add-column-color);
+}

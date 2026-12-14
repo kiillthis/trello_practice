@@ -1,6 +1,11 @@
 import type { Column } from "../column/types";
 import { supabase } from "./supabase";
 
+export interface NewColumn {
+  column: Pick<Column, "title" | "position">;
+  boardId: string;
+}
+
 export default async function getColumns(boardId: string): Promise<Column[]> {
   const { data, error } = await supabase
     .from("columns")
@@ -8,6 +13,20 @@ export default async function getColumns(boardId: string): Promise<Column[]> {
     .eq("board_id", boardId)
     .order("position")
     .order("position", { referencedTable: "cards" });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function createColumn({ column, boardId }: NewColumn) {
+  const { data, error } = await supabase.from("columns").insert({
+    board_id: boardId,
+    title: column.title,
+    position: column.position,
+  });
 
   if (error) {
     throw error;

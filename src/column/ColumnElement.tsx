@@ -17,7 +17,9 @@ function ColumnElement({ column, boardId }: ColumnProps) {
       <CardList cardList={column.cards} />
       <AddCard
         columnId={column.id}
-        newPosition={calculateNewCardPosition(column.cards)}
+        newPosition={calculateNewCardPosition(
+          column.cards.map((c) => c.position),
+        )}
         boardId={boardId}
       />
     </div>
