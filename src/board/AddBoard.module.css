@@ -1,0 +1,10 @@
+.addNewBoard {
+  color: var(--light-text-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-m);
+}
+
+.addNewBoard:hover {
+  background-color: var(--board-tab-color-hover);
+  outline: auto;
+}
