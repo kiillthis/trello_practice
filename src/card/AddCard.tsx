@@ -60,18 +60,14 @@ function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
         <>
           <input autoFocus ref={titleRef} />
           <button
-            aria-label="Save the card "
+            aria-label="Save the card"
             onMouseDown={(e) => e.preventDefault()}
           >
             +
           </button>
         </>
       ) : (
-        <button
-          type="button"
-          aria-label="Add a card"
-          onClick={() => setIsChosen(true)}
-        >
+        <button type="button" onClick={() => setIsChosen(true)}>
           Add card
         </button>
       )}
