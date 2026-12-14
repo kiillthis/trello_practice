@@ -1,6 +1,6 @@
 import styles from "./AddCard.module.css";
 import useNewCardCreation from "../hooks/useNewCardCreation";
-import AddComponent from "../layout/AddComponent";
+import AddComponent from "../ui/AddComponent";
 
 interface AddCardProps {
   columnId: string;
@@ -11,7 +11,7 @@ interface AddCardProps {
 function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
   const { mutate } = useNewCardCreation(boardId);
 
-  function createCard(input: string) {
+  function buidlNewCard(input: string) {
     return {
       card: {
         title: input,
@@ -22,12 +22,10 @@ function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
   }
   return (
     <AddComponent
-      customizer={{
-        styleName: styles.addCard,
-        saveEntityText: "Save card",
-        addEntityText: "Add card",
-      }}
-      onSubmit={(title) => mutate(createCard(title))}
+      className={styles.addCard}
+      saveEntityText={"Save card"}
+      addEntityText={"Add card"}
+      onSubmit={(title) => mutate(buidlNewCard(title))}
     />
   );
 }

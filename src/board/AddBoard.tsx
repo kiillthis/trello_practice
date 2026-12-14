@@ -1,18 +1,16 @@
 import styles from "./AddBoard.module.css";
 import useNewBoardCreation from "../hooks/useNewBoardCreation";
-import AddComponent from "../layout/AddComponent";
+import AddComponent from "../ui/AddComponent";
 
 function AddBoard() {
   const { mutate } = useNewBoardCreation();
 
   return (
     <AddComponent
-      customizer={{
-        styleName: styles.addBoard,
-        saveEntityText: "Save board",
-        addEntityText: "Add board",
-      }}
-      onSubmit={(title) => mutate(title)}
+      className={styles.addBoard}
+      saveEntityText={"Save board"}
+      addEntityText={"Add board"}
+      onSubmit={mutate}
     />
   );
 }

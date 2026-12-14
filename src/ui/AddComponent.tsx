@@ -1,15 +1,18 @@
 import { useRef, useState } from "react";
 
 export interface AddComponentProps {
-  customizer: {
-    styleName: string;
-    saveEntityText: string;
-    addEntityText: string;
-  };
+  className: string;
+  saveEntityText: string;
+  addEntityText: string;
   onSubmit: (title: string) => void;
 }
 
-function AddComponent(props: AddComponentProps) {
+function AddComponent({
+  className,
+  saveEntityText,
+  addEntityText,
+  onSubmit,
+}: AddComponentProps) {
   const [isAdding, setIsAdding] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
 
@@ -19,7 +22,7 @@ function AddComponent(props: AddComponentProps) {
     if (!inputText) {
       return;
     }
-    props.onSubmit(inputText);
+    onSubmit(inputText);
   }
 
   function close() {
@@ -30,7 +33,7 @@ function AddComponent(props: AddComponentProps) {
   }
   return (
     <form
-      className={props.customizer.styleName}
+      className={className}
       onSubmit={(e) => {
         e.preventDefault();
         createTitle();
@@ -49,12 +52,12 @@ function AddComponent(props: AddComponentProps) {
         <>
           <input autoFocus ref={titleRef} />
           <button onMouseDown={(e) => e.preventDefault()}>
-            {props.customizer.saveEntityText}
+            {saveEntityText}
           </button>
         </>
       ) : (
         <button type="button" onClick={() => setIsAdding(true)}>
-          {props.customizer.addEntityText}
+          {addEntityText}
         </button>
       )}
     </form>
