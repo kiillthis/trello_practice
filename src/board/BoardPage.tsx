@@ -17,7 +17,7 @@ function BoardPage({ boardId }: BoardPageProps) {
   if (!columns || columns.length === 0) return <EmptyState />;
   return (
     <div className={styles.boardPage}>
-      <ColumnList columns={columns} />
+      <ColumnList columns={columns} boardId={boardId} />
     </div>
   );
 }

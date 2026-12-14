@@ -4,13 +4,14 @@ import styles from "./ColumnList.module.css";
 
 export interface ColumnListProps {
   columns: Column[];
+  boardId: string;
 }
 
-function ColumnList({ columns }: ColumnListProps) {
+function ColumnList({ columns, boardId }: ColumnListProps) {
   return (
     <div className={styles.columnList}>
       {columns.map((c) => (
-        <ColumnElement column={c} key={c.id} />
+        <ColumnElement column={c} key={c.id} boardId={boardId} />
       ))}
     </div>
   );
