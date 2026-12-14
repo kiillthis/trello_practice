@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import calculateNewCardPosition from "../utils/calculatePosition";
 
-describe("calculateNewCardPosition", () => {
+describe("calculatePosition", () => {
   const cardsEmpty: number[] = [];
   const cardsOneElement: number[] = [20];
   const unsortedFewCards: number[] = [20, 30, 25];
