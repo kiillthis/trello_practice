@@ -16,7 +16,7 @@ describe("calculateNewCardPosition", () => {
   const card3 = { ...card, position: 30 };
   const cardsEmpty: Card[] = [];
   const cardsOneElement: Card[] = [card];
-  const cardsFewElements: Card[] = [card, card2, card3];
+  const unsortedFewCards: Card[] = [card, card3, card2];
 
   test("Position for a new card to empty list", () => {
     expect(calculateNewCardPosition(cardsEmpty)).toBe(0);
@@ -27,6 +27,6 @@ describe("calculateNewCardPosition", () => {
   });
 
   test("Position for a new card to list with few elements", () => {
-    expect(calculateNewCardPosition(cardsFewElements)).toBe(31);
+    expect(calculateNewCardPosition(unsortedFewCards)).toBe(31);
   });
 });
