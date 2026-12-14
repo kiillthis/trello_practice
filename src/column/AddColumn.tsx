@@ -3,12 +3,12 @@ import styles from "./AddColumn.module.css";
 import type { NewColumn } from "../api/columns";
 import useNewColumnCreation from "../hooks/useNewColumnCreation";
 
-interface AddNewColumnProps {
+interface AddColumnProps {
   newPosition: number;
   boardId: string;
 }
 
-function AddColumn({ newPosition, boardId }: AddNewColumnProps) {
+function AddColumn({ newPosition, boardId }: AddColumnProps) {
   const [isAdding, setIsAdding] = useState(false);
   const titleRef = useRef<HTMLInputElement>(null);
   const { mutate } = useNewColumnCreation(boardId);
@@ -44,9 +44,9 @@ function AddColumn({ newPosition, boardId }: AddNewColumnProps) {
         close();
       }}
       className={styles.addNewColumn}
-      onClick={() => setIsAdding(true)}
       onBlur={(e) => {
         e.preventDefault();
+        close();
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
@@ -62,7 +62,9 @@ function AddColumn({ newPosition, boardId }: AddNewColumnProps) {
           </button>
         </>
       ) : (
-        <button type="button">Create a new column</button>
+        <button type="button" onClick={() => setIsAdding(true)}>
+          Create a new column
+        </button>
       )}
     </form>
   );

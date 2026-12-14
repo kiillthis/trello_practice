@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import calculateNewCardPosition from "../utils/calculateNewCardPosition";
+import calculateNewCardPosition from "../utils/calculatePosition";
 
 describe("calculateNewCardPosition", () => {
   const cardsEmpty: number[] = [];

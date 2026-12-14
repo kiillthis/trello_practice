@@ -4,11 +4,11 @@ import useNewBoardCreation from "../hooks/useNewBoardCreation";
 
 function AddBoard() {
   const [isAdding, setIsAdding] = useState(false);
-  const title = useRef<HTMLInputElement>(null);
+  const titleRef = useRef<HTMLInputElement>(null);
   const { mutate } = useNewBoardCreation();
 
   function addBoard() {
-    const input = title?.current?.value.trim();
+    const input = titleRef?.current?.value.trim();
 
     if (!input) {
       return;
@@ -18,8 +18,8 @@ function AddBoard() {
   }
 
   function close() {
-    if (title?.current?.value) {
-      title.current.value = "";
+    if (titleRef?.current?.value) {
+      titleRef.current.value = "";
     }
     setIsAdding(false);
   }
@@ -34,7 +34,6 @@ function AddBoard() {
       }}
       onBlur={() => {
         close();
-        setIsAdding(false);
       }}
       onKeyDown={(e) => {
         if (e.key === "Escape") {
@@ -44,7 +43,7 @@ function AddBoard() {
     >
       {isAdding ? (
         <>
-          <input autoFocus ref={title} />
+          <input autoFocus ref={titleRef} />
           <button onMouseDown={(e) => e.preventDefault()}>Save board</button>
         </>
       ) : (

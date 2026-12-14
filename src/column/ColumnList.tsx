@@ -2,8 +2,7 @@ import ColumnElement from "./ColumnElement";
 import type { Column } from "./types";
 import styles from "./ColumnList.module.css";
 import AddColumn from "./AddColumn";
-import calculateNewCardPosition from "../utils/calculateNewCardPosition";
-
+import calculateNewCardPosition from "../utils/calculatePosition";
 export interface ColumnListProps {
   columns: Column[];
   boardId: string;

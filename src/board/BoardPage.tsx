@@ -14,7 +14,7 @@ function BoardPage({ boardId }: BoardPageProps) {
 
   if (error) return <ErrorMessage />;
   if (isLoading) return <Spinner />;
-  if (!columns || columns.length === 0) return <EmptyState />;
+  if (!columns) return <EmptyState />;
   return (
     <div className={styles.boardPage}>
       <ColumnList columns={columns} boardId={boardId} />
