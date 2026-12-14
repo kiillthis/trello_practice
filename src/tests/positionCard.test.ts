@@ -1,8 +1,8 @@
 import { describe, expect, test } from "vitest";
-import calculateNewCardPosition from "../utils/getNewPosition";
+import calculateNewCardPosition from "../utils/calculateNewCardPosition";
 import type { Card } from "../card/types";
 
-describe("Column tests", () => {
+describe("calculateNewCardPosition", () => {
   const card: Card = {
     id: "12312323",
     title: "A new card",
@@ -12,10 +12,8 @@ describe("Column tests", () => {
     created_at: "date",
     updated_at: "date",
   };
-  const card2 = structuredClone(card);
-  card2.position = 25;
-  const card3 = structuredClone(card);
-  card3.position = 30;
+  const card2 = { ...card, position: 25 };
+  const card3 = { ...card, position: 30 };
   const cardsEmpty: Card[] = [];
   const cardsOneElement: Card[] = [card];
   const cardsFewElements: Card[] = [card, card2, card3];
