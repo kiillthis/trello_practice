@@ -23,7 +23,7 @@ function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
     const toAddCard: NewCard = {
       card: {
         title: inputText,
-        position: lastPosition + 1,
+        position: lastPosition,
       },
 
       columnId,
