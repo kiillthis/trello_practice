@@ -18,7 +18,8 @@ export async function createBoard(boardTitle: string) {
   const { data, error } = await supabase
     .from("boards")
     .insert({ title: boardTitle })
-    .select();
+    .select()
+    .single();
 
   if (error) {
     throw error;

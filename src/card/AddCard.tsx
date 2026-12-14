@@ -11,7 +11,7 @@ interface AddCardProps {
 function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
   const { mutate } = useNewCardCreation(boardId);
 
-  function buidlNewCard(input: string) {
+  function buildNewCard(input: string) {
     return {
       card: {
         title: input,
@@ -23,9 +23,9 @@ function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
   return (
     <AddComponent
       className={styles.addCard}
-      saveEntityText={"Save card"}
-      addEntityText={"Add card"}
-      onSubmit={(title) => mutate(buidlNewCard(title))}
+      saveEntityText="Save card"
+      addEntityText="Add card"
+      onSubmit={(title) => mutate(buildNewCard(title))}
     />
   );
 }

@@ -23,8 +23,8 @@ function AddColumn({ newPosition, boardId }: AddColumnProps) {
   return (
     <AddComponent
       className={styles.addColumn}
-      saveEntityText={"Save column"}
-      addEntityText={"Add column"}
+      saveEntityText="Save column"
+      addEntityText="Add column"
       onSubmit={(title) => mutate(buildNewColumn(title))}
     />
   );
