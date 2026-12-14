@@ -15,8 +15,7 @@ function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
   const titleRef = useRef<HTMLInputElement>(null);
 
   function addCard() {
-    const inputText: string | undefined | null =
-      titleRef?.current?.value.trim();
+    const inputText = titleRef?.current?.value.trim();
 
     if (!inputText) {
       return;
@@ -34,7 +33,9 @@ function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
   }
 
   function close() {
-    titleRef!.current!.value = "";
+    if (titleRef?.current?.value) {
+      titleRef.current.value = "";
+    }
     setIsChosen(false);
   }
 
@@ -61,7 +62,9 @@ function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
           <button onMouseDown={(e) => e.preventDefault()}>+</button>
         </>
       ) : (
-        <button onClick={() => setIsChosen(true)}>Add card</button>
+        <button type="button" onClick={() => setIsChosen(true)}>
+          Add card
+        </button>
       )}
     </form>
   );
