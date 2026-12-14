@@ -3,24 +3,27 @@ import styles from "./AddCard.module.css";
 import useNewCardCreation from "../hooks/useNewCardCreation";
 import type { NewCard } from "../api/cards";
 
-interface NewCardProps {
+interface AddCardProps {
   columnId: string;
   lastPosition: number;
   boardId: string;
 }
 
-function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
+function AddCard({ columnId, lastPosition, boardId }: AddCardProps) {
   const [isChosen, setIsChosen] = useState(false);
   const { mutate } = useNewCardCreation(boardId);
   const titleRef = useRef<HTMLInputElement>(null);
 
   function addCard() {
-    if (titleRef && titleRef.current && !titleRef.current.value.trim()) {
+    const inputText: string | undefined | null =
+      titleRef?.current?.value.trim();
+
+    if (!inputText) {
       return;
     }
     const toAddCard: NewCard = {
       card: {
-        title: titleRef!.current!.value,
+        title: inputText,
         position: lastPosition + 1,
       },
 
@@ -30,24 +33,35 @@ function AddCard({ columnId, lastPosition, boardId }: NewCardProps) {
     mutate(toAddCard);
   }
 
+  function close() {
+    titleRef!.current!.value = "";
+    setIsChosen(false);
+  }
+
   return (
     <form
-      onClick={() => setIsChosen(true)}
       onSubmit={(e) => {
         e.preventDefault();
         addCard();
-        titleRef!.current!.value = "";
-        setIsChosen(false);
+        close();
       }}
       className={styles.addCard}
+      onBlur={() => {
+        setIsChosen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          close();
+        }
+      }}
     >
       {isChosen ? (
         <>
-          <input ref={titleRef} />
-          <button>+</button>
+          <input autoFocus ref={titleRef} />
+          <button onMouseDown={(e) => e.preventDefault()}>+</button>
         </>
       ) : (
-        <button>Add card</button>
+        <button onClick={() => setIsChosen(true)}>Add card</button>
       )}
     </form>
   );
