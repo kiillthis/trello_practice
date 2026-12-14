@@ -13,3 +13,15 @@ export default async function getBoards(): Promise<Board[]> {
 
   return data;
 }
+
+export async function createBoard(boardTitle: string) {
+  const { data, error } = await supabase
+    .from("boards")
+    .insert({ title: boardTitle });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
