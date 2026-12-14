@@ -1,57 +1,19 @@
-import { useRef, useState } from "react";
 import styles from "./AddBoard.module.css";
 import useNewBoardCreation from "../hooks/useNewBoardCreation";
+import AddComponent from "../layout/AddComponent";
 
 function AddBoard() {
-  const [isAdding, setIsAdding] = useState(false);
-  const titleRef = useRef<HTMLInputElement>(null);
   const { mutate } = useNewBoardCreation();
 
-  function addBoard() {
-    const input = titleRef?.current?.value.trim();
-
-    if (!input) {
-      return;
-    }
-
-    mutate(input);
-  }
-
-  function close() {
-    if (titleRef?.current?.value) {
-      titleRef.current.value = "";
-    }
-    setIsAdding(false);
-  }
-
   return (
-    <form
-      className={styles.addNewBoard}
-      onSubmit={(e) => {
-        e.preventDefault();
-        addBoard();
-        close();
+    <AddComponent
+      customizer={{
+        styleName: styles.addBoard,
+        saveEntityText: "Save board",
+        addEntityText: "Add board",
       }}
-      onBlur={() => {
-        close();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          close();
-        }
-      }}
-    >
-      {isAdding ? (
-        <>
-          <input autoFocus ref={titleRef} />
-          <button onMouseDown={(e) => e.preventDefault()}>Save board</button>
-        </>
-      ) : (
-        <button type="button" onClick={() => setIsAdding(true)}>
-          Add a board
-        </button>
-      )}
-    </form>
+      onSubmit={(title) => mutate(title)}
+    />
   );
 }
 

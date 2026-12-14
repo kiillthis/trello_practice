@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import styles from "./AddColumn.module.css";
 import type { NewColumn } from "../api/columns";
 import useNewColumnCreation from "../hooks/useNewColumnCreation";
+import AddComponent from "../layout/AddComponent";
 
 interface AddColumnProps {
   newPosition: number;
@@ -9,64 +10,27 @@ interface AddColumnProps {
 }
 
 function AddColumn({ newPosition, boardId }: AddColumnProps) {
-  const [isAdding, setIsAdding] = useState(false);
-  const titleRef = useRef<HTMLInputElement>(null);
   const { mutate } = useNewColumnCreation(boardId);
 
-  function addColumn() {
-    const inputText = titleRef?.current?.value.trim();
-
-    if (!inputText) {
-      return;
-    }
-
-    const newColumn: NewColumn = {
+  function createColumn(input: string) {
+    return {
       column: {
-        title: inputText,
+        title: input,
         position: newPosition,
       },
       boardId,
     };
-    mutate(newColumn);
   }
 
-  function close() {
-    if (titleRef?.current?.value) {
-      titleRef.current.value = "";
-    }
-    setIsAdding(false);
-  }
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        addColumn();
-        close();
+    <AddComponent
+      customizer={{
+        styleName: styles.addColumn,
+        saveEntityText: "Save column",
+        addEntityText: "Add column",
       }}
-      className={styles.addNewColumn}
-      onBlur={(e) => {
-        e.preventDefault();
-        close();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          close();
-        }
-      }}
-    >
-      {isAdding ? (
-        <>
-          <input autoFocus ref={titleRef}></input>
-          <button type="submit" onMouseDown={(e) => e.preventDefault()}>
-            Add column
-          </button>
-        </>
-      ) : (
-        <button type="button" onClick={() => setIsAdding(true)}>
-          Create a new column
-        </button>
-      )}
-    </form>
+      onSubmit={(title) => mutate(createColumn(title))}
+    />
   );
 }
 

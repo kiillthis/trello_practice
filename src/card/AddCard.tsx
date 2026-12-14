@@ -1,7 +1,6 @@
-import { useRef, useState } from "react";
 import styles from "./AddCard.module.css";
 import useNewCardCreation from "../hooks/useNewCardCreation";
-import type { NewCard } from "../api/cards";
+import AddComponent from "../layout/AddComponent";
 
 interface AddCardProps {
   columnId: string;
@@ -10,68 +9,26 @@ interface AddCardProps {
 }
 
 function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
-  const [isChosen, setIsChosen] = useState(false);
   const { mutate } = useNewCardCreation(boardId);
-  const titleRef = useRef<HTMLInputElement>(null);
 
-  function addCard() {
-    const inputText = titleRef?.current?.value.trim();
-
-    if (!inputText) {
-      return;
-    }
-    const toAddCard: NewCard = {
+  function createCard(input: string) {
+    return {
       card: {
-        title: inputText,
+        title: input,
         position: newPosition,
       },
-
       columnId,
     };
-
-    mutate(toAddCard);
   }
-
-  function close() {
-    if (titleRef?.current?.value) {
-      titleRef.current.value = "";
-    }
-    setIsChosen(false);
-  }
-
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault();
-        addCard();
-        close();
+    <AddComponent
+      customizer={{
+        styleName: styles.addCard,
+        saveEntityText: "Save card",
+        addEntityText: "Add card",
       }}
-      className={styles.addCard}
-      onBlur={() => {
-        setIsChosen(false);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          close();
-        }
-      }}
-    >
-      {isChosen ? (
-        <>
-          <input autoFocus ref={titleRef} />
-          <button
-            aria-label="Save the card"
-            onMouseDown={(e) => e.preventDefault()}
-          >
-            +
-          </button>
-        </>
-      ) : (
-        <button type="button" onClick={() => setIsChosen(true)}>
-          Add card
-        </button>
-      )}
-    </form>
+      onSubmit={(title) => mutate(createCard(title))}
+    />
   );
 }
 
