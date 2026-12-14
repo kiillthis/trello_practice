@@ -22,11 +22,11 @@ describe("calculateNewCardPosition", () => {
     expect(calculateNewCardPosition(cardsEmpty)).toBe(0);
   });
 
-  test("Position for a new card to list with one element", () => {
+  test("Position for a new card to list with one card", () => {
     expect(calculateNewCardPosition(cardsOneElement)).toBe(21);
   });
 
-  test("Position for a new card to list with few elements", () => {
+  test("Position for a new card to list with unsorted cards", () => {
     expect(calculateNewCardPosition(unsortedFewCards)).toBe(31);
   });
 });
