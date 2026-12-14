@@ -17,7 +17,8 @@ export default async function getBoards(): Promise<Board[]> {
 export async function createBoard(boardTitle: string) {
   const { data, error } = await supabase
     .from("boards")
-    .insert({ title: boardTitle });
+    .insert({ title: boardTitle })
+    .select();
 
   if (error) {
     throw error;

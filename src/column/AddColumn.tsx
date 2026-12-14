@@ -1,6 +1,4 @@
-import { useRef, useState } from "react";
 import styles from "./AddColumn.module.css";
-import type { NewColumn } from "../api/columns";
 import useNewColumnCreation from "../hooks/useNewColumnCreation";
 import AddComponent from "../ui/AddComponent";
 
