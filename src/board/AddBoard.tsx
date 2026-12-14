@@ -1,57 +1,25 @@
-import { useRef, useState } from "react";
 import styles from "./AddBoard.module.css";
 import useNewBoardCreation from "../hooks/useNewBoardCreation";
+import AddComponent from "../ui/AddComponent";
+import { useNavigate } from "react-router";
 
 function AddBoard() {
-  const [isAdding, setIsAdding] = useState(false);
-  const titleRef = useRef<HTMLInputElement>(null);
   const { mutate } = useNewBoardCreation();
-
-  function addBoard() {
-    const input = titleRef?.current?.value.trim();
-
-    if (!input) {
-      return;
-    }
-
-    mutate(input);
-  }
-
-  function close() {
-    if (titleRef?.current?.value) {
-      titleRef.current.value = "";
-    }
-    setIsAdding(false);
-  }
+  const navigate = useNavigate();
 
   return (
-    <form
-      className={styles.addNewBoard}
-      onSubmit={(e) => {
-        e.preventDefault();
-        addBoard();
-        close();
-      }}
-      onBlur={() => {
-        close();
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          close();
-        }
-      }}
-    >
-      {isAdding ? (
-        <>
-          <input autoFocus ref={titleRef} />
-          <button onMouseDown={(e) => e.preventDefault()}>Save board</button>
-        </>
-      ) : (
-        <button type="button" onClick={() => setIsAdding(true)}>
-          Add a board
-        </button>
-      )}
-    </form>
+    <AddComponent
+      className={styles.addBoard}
+      saveEntityText="Save board"
+      addEntityText="Add board"
+      onSubmit={(title) =>
+        mutate(title, {
+          onSuccess: (board) => {
+            navigate(`/boards/${board.id}`);
+          },
+        })
+      }
+    />
   );
 }
 
