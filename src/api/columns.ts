@@ -6,6 +6,11 @@ export interface NewColumn {
   boardId: string;
 }
 
+export interface EditColumn {
+  column: Pick<Column, "title">;
+  columnId: string;
+}
+
 export default async function getColumns(boardId: string): Promise<Column[]> {
   const { data, error } = await supabase
     .from("columns")
@@ -27,6 +32,19 @@ export async function createColumn({ column, boardId }: NewColumn) {
     title: column.title,
     position: column.position,
   });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function editColumn({ column, columnId }: EditColumn) {
+  const { data, error } = await supabase
+    .from("columns")
+    .update(column)
+    .eq("id", columnId);
 
   if (error) {
     throw error;

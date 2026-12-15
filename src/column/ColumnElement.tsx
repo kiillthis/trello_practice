@@ -4,6 +4,7 @@ import styles from "./ColumnElement.module.css";
 import EditableTitle from "../ui/EditableTitle";
 import AddCard from "../card/AddCard";
 import calculateNewCardPosition from "../utils/calculatePosition";
+import useEditColumn from "../hooks/useEditColumn";
 
 export interface ColumnProps {
   column: Column;
@@ -11,10 +12,23 @@ export interface ColumnProps {
 }
 
 function ColumnElement({ column, boardId }: ColumnProps) {
+  const { mutate } = useEditColumn(boardId);
+
+  function buildNewColumn(newTitle: string) {
+    return {
+      column: {
+        title: newTitle,
+      },
+      columnId: column.id,
+    };
+  }
   return (
     <div className={styles.columnElement}>
-      <EditableTitle title={column.title} />
-      <CardList cardList={column.cards} />
+      <EditableTitle
+        title={column.title}
+        onSubmit={(title) => mutate(buildNewColumn(title))}
+      />
+      <CardList cardList={column.cards} boardId={boardId} />
       <AddCard
         columnId={column.id}
         newPosition={calculateNewCardPosition(
