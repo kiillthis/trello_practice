@@ -7,7 +7,8 @@ export interface NewCard {
 }
 
 export interface EditCard {
-  card: Pick<Card, "title" | "id">;
+  card: Pick<Card, "title">;
+  cardId: string;
 }
 
 export async function createCard({ card, columnId }: NewCard) {
@@ -24,11 +25,11 @@ export async function createCard({ card, columnId }: NewCard) {
   return data;
 }
 
-export async function editCard({ card }: EditCard) {
+export async function editCard({ card, cardId }: EditCard) {
   const { data, error } = await supabase
     .from("cards")
     .update(card)
-    .eq("id", card.id);
+    .eq("id", cardId);
 
   if (error) {
     throw error;

@@ -14,9 +14,9 @@ function CardElement({ card, boardId }: CardProps) {
   function buildNewCard(newTitle: string) {
     return {
       card: {
-        id: card.id,
         title: newTitle,
       },
+      cardId: card.id,
     };
   }
 
