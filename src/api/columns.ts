@@ -1,3 +1,4 @@
+import type { EditColumn } from "../column/ColumnElement";
 import type { Column } from "../column/types";
 import { supabase } from "./supabase";
 
@@ -27,6 +28,19 @@ export async function createColumn({ column, boardId }: NewColumn) {
     title: column.title,
     position: column.position,
   });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function editColumn({ column, columnId }: EditColumn) {
+  const { data, error } = await supabase
+    .from("columns")
+    .update(column)
+    .eq("id", columnId);
 
   if (error) {
     throw error;

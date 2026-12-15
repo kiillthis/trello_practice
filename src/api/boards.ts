@@ -1,5 +1,6 @@
 import { supabase } from "./supabase";
 import type { Board } from "../board/types";
+import type { EditBoard } from "../board/BoardTab";
 
 export default async function getBoards(): Promise<Board[]> {
   const { data, error } = await supabase
@@ -20,6 +21,19 @@ export async function createBoard(boardTitle: string): Promise<Board> {
     .insert({ title: boardTitle })
     .select()
     .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function editBoard({ board, boardId }: EditBoard) {
+  const { data, error } = await supabase
+    .from("boards")
+    .update(board)
+    .eq("id", boardId);
 
   if (error) {
     throw error;
