@@ -1,6 +1,10 @@
 import { supabase } from "./supabase";
 import type { Board } from "../board/types";
-import type { EditBoard } from "../board/BoardTab";
+
+export interface EditBoard {
+  board: Pick<Board, "title">;
+  boardId: string;
+}
 
 export default async function getBoards(): Promise<Board[]> {
   const { data, error } = await supabase

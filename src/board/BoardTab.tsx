@@ -6,11 +6,6 @@ export interface BoardTabProps {
   board: Board;
 }
 
-export interface EditBoard {
-  board: Pick<Board, "title">;
-  boardId: string;
-}
-
 function BoardTab({ board }: BoardTabProps) {
   const { mutate } = useEditBoard();
 

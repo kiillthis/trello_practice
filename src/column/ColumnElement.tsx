@@ -11,11 +11,6 @@ export interface ColumnProps {
   boardId: string;
 }
 
-export interface EditColumn {
-  column: Pick<Column, "title">;
-  columnId: string;
-}
-
 function ColumnElement({ column, boardId }: ColumnProps) {
   const { mutate } = useEditColumn(boardId);
 

@@ -1,10 +1,14 @@
-import type { EditColumn } from "../column/ColumnElement";
 import type { Column } from "../column/types";
 import { supabase } from "./supabase";
 
 export interface NewColumn {
   column: Pick<Column, "title" | "position">;
   boardId: string;
+}
+
+export interface EditColumn {
+  column: Pick<Column, "title">;
+  columnId: string;
 }
 
 export default async function getColumns(boardId: string): Promise<Column[]> {
