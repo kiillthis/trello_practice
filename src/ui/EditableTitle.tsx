@@ -10,32 +10,32 @@ function EditableTitle({ title, onSubmit }: EditableTitleProps) {
 
   function saveChanges(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const newText = newName?.trim();
+    const newText = newName.trim();
     if (!newText) {
       setNewName(title);
       setIsEditing(false);
       return;
     }
-    onSubmit(newText);
+    if (!title.localeCompare(newName)) {
+      onSubmit(newText);
+    }
     setIsEditing(false);
   }
 
   return (
     <>
       {isEditing ? (
-        <form
-          onBlur={(e) => {
-            e.preventDefault();
-            setNewName(title);
-            setIsEditing(false);
-          }}
-          onSubmit={(e) => saveChanges(e)}
-        >
+        <form onBlur={(e) => saveChanges(e)} onSubmit={(e) => saveChanges(e)}>
           <input
             autoFocus
             value={newName}
             onChange={(e) => {
               setNewName(e.target.value);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                setIsEditing(false);
+              }
             }}
           />
           <button onMouseDown={(e) => e.preventDefault()}>Save</button>
