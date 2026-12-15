@@ -8,8 +8,8 @@ export interface NewCard {
 
 export interface EditCard {
   card: Pick<Card, "title" | "id">;
-  boardId: string;
 }
+
 export async function createCard({ card, columnId }: NewCard) {
   const { data, error } = await supabase.from("cards").insert({
     column_id: columnId,

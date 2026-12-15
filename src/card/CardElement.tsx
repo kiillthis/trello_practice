@@ -1,8 +1,7 @@
 import type { Card } from "./types";
 import styles from "./CardElement.module.css";
-import { useState } from "react";
 import useEditCard from "../hooks/useEditCard";
-import type { EditCard } from "../api/cards";
+import EditableTitle from "../ui/EditableTitle";
 
 export interface CardProps {
   card: Card;
@@ -10,56 +9,24 @@ export interface CardProps {
 }
 
 function CardElement({ card, boardId }: CardProps) {
-  const [isEditing, setIsEditing] = useState(false);
-  const [newName, setNewName] = useState(card.title);
   const { mutate } = useEditCard(boardId);
 
-  function saveChanges(e) {
-    e.preventDefault();
-    const newText = newName?.trim();
-    if (!newText) {
-      setNewName(card.title);
-      setIsEditing(false);
-      return;
-    }
-
-    const body: EditCard = {
-      card: { id: card.id, title: newText },
-      boardId: boardId,
+  function buildNewCard(newTitle: string) {
+    return {
+      card: {
+        id: card.id,
+        title: newTitle,
+      },
     };
-
-    mutate(body);
-    setIsEditing(false);
   }
 
   return (
-    <>
-      {isEditing ? (
-        <form
-          onBlur={(e) => {
-            e.preventDefault();
-            setNewName(card.title);
-            setIsEditing(false);
-          }}
-          onSubmit={(e) => saveChanges(e)}
-        >
-          <li>
-            <input
-              autoFocus
-              value={newName}
-              onChange={(e) => {
-                setNewName(e.target.value);
-              }}
-            />
-            <button onMouseDown={(e) => e.preventDefault()}>Save</button>
-          </li>
-        </form>
-      ) : (
-        <li className={styles.card} onClick={() => setIsEditing(true)}>
-          {card.title}
-        </li>
-      )}
-    </>
+    <li className={styles.card}>
+      <EditableTitle
+        title={card.title}
+        onSubmit={(title) => mutate(buildNewCard(title))}
+      />
+    </li>
   );
 }
 

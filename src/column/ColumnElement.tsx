@@ -13,7 +13,10 @@ export interface ColumnProps {
 function ColumnElement({ column, boardId }: ColumnProps) {
   return (
     <div className={styles.columnElement}>
-      <EditableTitle title={column.title} />
+      <EditableTitle
+        title={column.title}
+        onSubmit={() => console.log("temp")}
+      />
       <CardList cardList={column.cards} boardId={boardId} />
       <AddCard
         columnId={column.id}
