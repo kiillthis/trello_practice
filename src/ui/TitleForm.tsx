@@ -19,25 +19,23 @@ function TitleForm({ initialValue, onSubmit, onClose }: TitleFormProps) {
   }
 
   return (
-    <>
-      <form
-        onBlur={saveChanges}
-        onSubmit={(e) => {
-          e.preventDefault();
-          saveChanges();
+    <form
+      onBlur={saveChanges}
+      onSubmit={(e) => {
+        e.preventDefault();
+        saveChanges();
+      }}
+    >
+      <input
+        autoFocus
+        value={draft}
+        onChange={(e) => setDraft(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") onClose();
         }}
-      >
-        <input
-          autoFocus
-          value={draft}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") onClose();
-          }}
-        />
-        <button onMouseDown={(e) => e.preventDefault()}>Save</button>
-      </form>
-    </>
+      />
+      <button onMouseDown={(e) => e.preventDefault()}>Save</button>
+    </form>
   );
 }
 

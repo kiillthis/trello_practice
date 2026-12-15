@@ -11,7 +11,7 @@ function BoardTabs({ boards }: BoardTabsProps) {
   return (
     <div className={styles.boardTabs}>
       {boards.map((b) => (
-        <BoardTab board={b} />
+        <BoardTab board={b} key={b.id} />
       ))}
       <AddBoard />
     </div>
