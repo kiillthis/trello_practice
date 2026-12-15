@@ -14,7 +14,7 @@ function ColumnElement({ column, boardId }: ColumnProps) {
   return (
     <div className={styles.columnElement}>
       <EditableTitle title={column.title} />
-      <CardList cardList={column.cards} />
+      <CardList cardList={column.cards} boardId={boardId} />
       <AddCard
         columnId={column.id}
         newPosition={calculateNewCardPosition(

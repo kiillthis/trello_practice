@@ -4,13 +4,14 @@ import styles from "./CardList.module.css";
 
 export interface CardListProps {
   cardList: Card[];
+  boardId: string;
 }
 
-function CardList({ cardList }: CardListProps) {
+function CardList({ cardList, boardId }: CardListProps) {
   return (
     <ul className={styles.cardList}>
       {cardList.map((c) => (
-        <CardElement card={c} key={c.id} />
+        <CardElement card={c} boardId={boardId} key={c.id} />
       ))}
     </ul>
   );
