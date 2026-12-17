@@ -37,3 +37,16 @@ export async function editCard({ card, cardId }: EditCard) {
 
   return data;
 }
+
+export async function deleteCard(cardId: string) {
+  const { data, error } = await supabase
+    .from("cards")
+    .delete()
+    .eq("id", cardId);
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}

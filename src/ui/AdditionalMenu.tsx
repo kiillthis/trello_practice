@@ -2,20 +2,16 @@ import { useState } from "react";
 import styles from "./AdditionalMenu.module.css";
 import ConfirmDialog from "./ConfirmDialog";
 import { createPortal } from "react-dom";
-import { EntityType } from "../utils/entityEnum";
 
 interface AdditionalMenuProps {
-  entityId: string;
-  entityType: EntityType;
+  onSubmit: () => void;
 }
 
-function AdditionalMenu({ entityId, entityType }: AdditionalMenuProps) {
+function AdditionalMenu({ onSubmit }: AdditionalMenuProps) {
   const [showModal, setShowModal] = useState(false);
 
   function deleteEntity() {
-    if (entityType === EntityType.Card) {
-      console.log("deleting card...", entityId);
-    }
+    onSubmit();
   }
 
   return (
