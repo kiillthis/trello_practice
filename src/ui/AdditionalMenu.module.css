@@ -1,5 +1,5 @@
 .deleteMenu {
-  display: var(--additional-menu-display, none);
+  opacity: var(--additional-menu-opacity, 0);
   border-radius: var(--border-radius);
   outline: 1px solid var(--board-color);
   width: fit-content;

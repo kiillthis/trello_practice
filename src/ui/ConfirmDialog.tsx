@@ -5,29 +5,30 @@ interface ConfirmDialogProps {
   onDelete: () => void;
   onClose: () => void;
 }
-function ConfirmDialog(confirmDetails: ConfirmDialogProps) {
+function ConfirmDialog({ onDelete, onClose }: ConfirmDialogProps) {
   return createPortal(
     <div
       className={styles.confirmationDialogOverlay}
       onClick={(e) => {
-        if (e.target === e.currentTarget) confirmDetails.onClose();
+        if (e.target === e.currentTarget) onClose();
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape") confirmDetails.onClose();
+        if (e.key === "Escape") onClose();
       }}
     >
       <form
         className={styles.confirmationDialog}
         aria-label="Delete confirmation"
-        onSubmit={() => {
-          confirmDetails.onDelete();
-          confirmDetails.onClose();
+        onSubmit={(e) => {
+          e.preventDefault();
+          onDelete();
+          onClose();
         }}
       >
         <p>Are you sure to remove?</p>
-        <button type="submit">Delete.</button>
-        <button type="button" autoFocus onClick={confirmDetails.onClose}>
-          Cancel.
+        <button type="submit">Delete</button>
+        <button type="button" autoFocus onClick={onClose}>
+          Cancel
         </button>
       </form>
     </div>,

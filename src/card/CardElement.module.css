@@ -6,8 +6,9 @@
   justify-content: space-between;
 }
 
-.card:hover {
+.card:hover,
+.card:focus-within {
   outline: var(--card-border-width) solid var(--card-border-hover);
   outline-offset: var(--card-border-offset);
-  --additional-menu-display: block;
+  --additional-menu-opacity: 1;
 }

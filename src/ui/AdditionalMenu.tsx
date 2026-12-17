@@ -16,7 +16,7 @@ function AdditionalMenu({ onSubmit }: AdditionalMenuProps) {
       </button>
       {showModal && (
         <ConfirmDialog
-          onDelete={() => onSubmit()}
+          onDelete={onSubmit}
           onClose={() => setShowModal(false)}
         />
       )}
