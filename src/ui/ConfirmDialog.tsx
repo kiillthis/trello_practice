@@ -4,8 +4,9 @@ import styles from "./ConfirmDialog.module.css";
 interface ConfirmDialogProps {
   onDelete: () => void;
   onClose: () => void;
+  text: string;
 }
-function ConfirmDialog({ onDelete, onClose }: ConfirmDialogProps) {
+function ConfirmDialog({ onDelete, onClose, text }: ConfirmDialogProps) {
   return createPortal(
     <div
       className={styles.confirmationDialogOverlay}
@@ -25,7 +26,7 @@ function ConfirmDialog({ onDelete, onClose }: ConfirmDialogProps) {
           onClose();
         }}
       >
-        <p>Are you sure to remove?</p>
+        <p>{text}</p>
         <button type="submit">Delete</button>
         <button type="button" autoFocus onClick={onClose}>
           Cancel

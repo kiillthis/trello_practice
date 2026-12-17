@@ -9,3 +9,16 @@
   padding: var(--space-l);
   max-height: 100%;
 }
+
+.columnElementHeader {
+  display: flex;
+  justify-content: space-between;
+}
+
+.columnElementHeader:hover,
+.columnElementHeader:focus-within {
+  display: flex;
+  outline: var(--card-border-width) solid var(--card-border-hover);
+  outline-offset: var(--card-border-offset);
+  --additional-menu-opacity: 1;
+}
