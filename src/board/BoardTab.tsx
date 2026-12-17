@@ -11,7 +11,7 @@ export interface BoardTabProps {
   board: Board;
 }
 
-function BoardTab({ board, ariaLabel }: BoardTabProps) {
+function BoardTab({ board }: BoardTabProps) {
   const isActive = useMatch(`/boards/${board.id}`) !== null;
   const [isEditing, setIsEditing] = useState(false);
   const { mutate } = useEditBoard();
