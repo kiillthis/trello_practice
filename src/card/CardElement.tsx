@@ -2,6 +2,8 @@ import type { Card } from "./types";
 import styles from "./CardElement.module.css";
 import useEditCard from "../hooks/useEditCard";
 import EditableTitle from "../ui/EditableTitle";
+import AdditionalMenu from "../ui/AdditionalMenu";
+import { EntityType } from "../utils/entityEnum";
 
 export interface CardProps {
   card: Card;
@@ -26,6 +28,7 @@ function CardElement({ card, boardId }: CardProps) {
         title={card.title}
         onSubmit={(title) => mutate(buildNewCard(title))}
       />
+      <AdditionalMenu entityId={card.id} entityType={EntityType.Card} />
     </li>
   );
 }

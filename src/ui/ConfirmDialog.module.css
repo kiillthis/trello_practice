@@ -1,0 +1,17 @@
+.confirmationDialogOverlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.5);
+  align-items: center;
+  inset: 0;
+}
+
+.confirmationDialog {
+  border-radius: var(--border-radius);
+  background-color: var(--card-color);
+  padding: 25px;
+  outline: solid var(--board-color);
+}
