@@ -2,6 +2,8 @@ import type { Card } from "./types";
 import styles from "./CardElement.module.css";
 import useEditCard from "../hooks/useEditCard";
 import EditableTitle from "../ui/EditableTitle";
+import AdditionalMenu from "../ui/AdditionalMenu";
+import useDeleteCard from "../hooks/useDeleteCard";
 
 export interface CardProps {
   card: Card;
@@ -10,6 +12,7 @@ export interface CardProps {
 
 function CardElement({ card, boardId }: CardProps) {
   const { mutate } = useEditCard(boardId);
+  const { mutate: deleteCard } = useDeleteCard(boardId);
 
   function buildNewCard(newTitle: string) {
     return {
@@ -26,6 +29,7 @@ function CardElement({ card, boardId }: CardProps) {
         title={card.title}
         onSubmit={(title) => mutate(buildNewCard(title))}
       />
+      <AdditionalMenu onSubmit={() => deleteCard(card.id)} />
     </li>
   );
 }
