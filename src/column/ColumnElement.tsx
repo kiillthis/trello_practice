@@ -33,7 +33,7 @@ function ColumnElement({ column, boardId }: ColumnProps) {
           onSubmit={(title) => mutate(buildNewColumn(title))}
         />
         <AdditionalMenu
-          text={"Are you sure you to remove the board with its content?"}
+          text={"Are you sure you to remove the column with its content?"}
           onSubmit={() => deleteColumn(column.id)}
         />
       </div>
