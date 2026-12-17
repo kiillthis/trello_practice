@@ -6,16 +6,14 @@ import { NavLink, useMatch, useNavigate } from "react-router";
 import styles from "./BoardTabs.module.css";
 import AdditionalMenu from "../ui/AdditionalMenu";
 import useDeleteBoard from "../hooks/useDeleteBoard";
-import { useQueryClient } from "@tanstack/react-query";
 
 export interface BoardTabProps {
   board: Board;
 }
 
-function BoardTab({ board }: BoardTabProps) {
+function BoardTab({ board, ariaLabel }: BoardTabProps) {
   const isActive = useMatch(`/boards/${board.id}`) !== null;
   const [isEditing, setIsEditing] = useState(false);
-  const client = useQueryClient();
   const { mutate } = useEditBoard();
   const { mutate: deleteBoard } = useDeleteBoard();
   const navigate = useNavigate();
@@ -47,12 +45,13 @@ function BoardTab({ board }: BoardTabProps) {
         {board.title}
       </NavLink>
       <AdditionalMenu
-        text={"Are you sure you to remove the board with its content?"}
+        ariaLabel={"Delete board"}
+        text={"Are you sure to remove the board with its content?"}
         onSubmit={() => {
           deleteBoard(board.id, {
             onSuccess: () => {
               if (isActive) {
-                navigate("/boards");
+                navigate("/boards", { replace: true });
               }
             },
           });

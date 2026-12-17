@@ -5,14 +5,17 @@ import ConfirmDialog from "./ConfirmDialog";
 interface AdditionalMenuProps {
   onSubmit: () => void;
   text: string;
+  ariaLabel: string;
 }
 
-function AdditionalMenu({ onSubmit, text }: AdditionalMenuProps) {
+function AdditionalMenu({ onSubmit, text, ariaLabel }: AdditionalMenuProps) {
   const [showModal, setShowModal] = useState(false);
 
   return (
     <div className={styles.deleteMenu}>
-      <button onClick={() => setShowModal(true)}>...</button>
+      <button aria-label={ariaLabel} onClick={() => setShowModal(true)}>
+        ...
+      </button>
       {showModal && (
         <ConfirmDialog
           onDelete={onSubmit}
