@@ -34,7 +34,7 @@ function ColumnElement({ column, boardId }: ColumnProps) {
         />
         <AdditionalMenu
           ariaLabel="Delete column"
-          text={"Are you sure to remove the column with its content?"}
+          text={"Are you sure you want to remove the column with its content?"}
           onSubmit={() => deleteColumn(column.id)}
         />
       </div>

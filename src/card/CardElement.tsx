@@ -31,7 +31,7 @@ function CardElement({ card, boardId }: CardProps) {
       />
       <AdditionalMenu
         ariaLabel={"Delete card"}
-        text={"Are you sure to remove the card?"}
+        text={"Are you sure you want to remove the card?"}
         onSubmit={() => deleteCard(card.id)}
       />
     </li>

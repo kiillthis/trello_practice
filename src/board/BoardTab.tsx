@@ -46,7 +46,7 @@ function BoardTab({ board, ariaLabel }: BoardTabProps) {
       </NavLink>
       <AdditionalMenu
         ariaLabel={"Delete board"}
-        text={"Are you sure to remove the board with its content?"}
+        text={"Are you sure you want to remove the board with its content?"}
         onSubmit={() => {
           deleteBoard(board.id, {
             onSuccess: () => {
