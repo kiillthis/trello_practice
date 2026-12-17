@@ -2,23 +2,20 @@ import type { Board } from "./types";
 import useEditBoard from "../hooks/useEditBoard";
 import { useState } from "react";
 import TitleForm from "../ui/TitleForm";
-import { NavLink, useMatch } from "react-router";
+import { Navigate, NavLink, useMatch } from "react-router";
 import styles from "./BoardTabs.module.css";
 import AdditionalMenu from "../ui/AdditionalMenu";
 import useDeleteBoard from "../hooks/useDeleteBoard";
-import { useNavigate } from "react-router";
 
 export interface BoardTabProps {
   board: Board;
-  forwardAfterDelete: string;
 }
 
-function BoardTab({ board, forwardAfterDelete }: BoardTabProps) {
+function BoardTab({ board }: BoardTabProps) {
   const isActive = useMatch(`/boards/${board.id}`) !== null;
   const [isEditing, setIsEditing] = useState(false);
   const { mutate } = useEditBoard();
   const { mutate: deleteBoard } = useDeleteBoard();
-  const navigate = useNavigate();
 
   function buildNewBoard(newTitle: string) {
     return {
@@ -48,8 +45,13 @@ function BoardTab({ board, forwardAfterDelete }: BoardTabProps) {
       </NavLink>
       <AdditionalMenu
         onSubmit={() => {
-          deleteBoard(board.id);
-          navigate(`/boards/${forwardAfterDelete}`);
+          deleteBoard(board.id, {
+            onSuccess: () => {
+              if (isActive) {
+                return <Navigate to={"/boards"} replace={true} />;
+              }
+            },
+          });
         }}
       />
     </div>
