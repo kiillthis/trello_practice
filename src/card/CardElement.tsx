@@ -29,7 +29,10 @@ function CardElement({ card, boardId }: CardProps) {
         title={card.title}
         onSubmit={(title) => mutate(buildNewCard(title))}
       />
-      <AdditionalMenu onSubmit={() => deleteCard(card.id)} />
+      <AdditionalMenu
+        text={"Are you sure you to remove the board with its content?"}
+        onSubmit={() => deleteCard(card.id)}
+      />
     </li>
   );
 }

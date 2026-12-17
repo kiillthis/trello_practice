@@ -32,7 +32,10 @@ function ColumnElement({ column, boardId }: ColumnProps) {
           title={column.title}
           onSubmit={(title) => mutate(buildNewColumn(title))}
         />
-        <AdditionalMenu onSubmit={() => deleteColumn(column.id)} />
+        <AdditionalMenu
+          text={"Are you sure you to remove the board with its content?"}
+          onSubmit={() => deleteColumn(column.id)}
+        />
       </div>
       <CardList cardList={column.cards} boardId={boardId} />
       <AddCard
