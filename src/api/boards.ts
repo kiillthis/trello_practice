@@ -45,3 +45,16 @@ export async function editBoard({ board, boardId }: EditBoard) {
 
   return data;
 }
+
+export async function deleteBoard(boardId: string) {
+  const { data, error } = await supabase
+    .from("boards")
+    .delete()
+    .eq("id", boardId);
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}

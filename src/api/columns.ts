@@ -52,3 +52,16 @@ export async function editColumn({ column, columnId }: EditColumn) {
 
   return data;
 }
+
+export async function deleteColumn(columnId: string) {
+  const { data, error } = await supabase
+    .from("columns")
+    .delete()
+    .eq("id", columnId);
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}

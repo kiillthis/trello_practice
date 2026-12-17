@@ -5,6 +5,8 @@ import EditableTitle from "../ui/EditableTitle";
 import AddCard from "../card/AddCard";
 import calculateNewCardPosition from "../utils/calculatePosition";
 import useEditColumn from "../hooks/useEditColumn";
+import AdditionalMenu from "../ui/AdditionalMenu";
+import useDeleteColumn from "../hooks/useDeleteColumn";
 
 export interface ColumnProps {
   column: Column;
@@ -13,6 +15,7 @@ export interface ColumnProps {
 
 function ColumnElement({ column, boardId }: ColumnProps) {
   const { mutate } = useEditColumn(boardId);
+  const { mutate: deleteColumn } = useDeleteColumn(boardId);
 
   function buildNewColumn(newTitle: string) {
     return {
@@ -24,10 +27,13 @@ function ColumnElement({ column, boardId }: ColumnProps) {
   }
   return (
     <div className={styles.columnElement}>
-      <EditableTitle
-        title={column.title}
-        onSubmit={(title) => mutate(buildNewColumn(title))}
-      />
+      <div className={styles.columnElementHeader}>
+        <EditableTitle
+          title={column.title}
+          onSubmit={(title) => mutate(buildNewColumn(title))}
+        />
+        <AdditionalMenu onSubmit={() => deleteColumn(column.id)} />
+      </div>
       <CardList cardList={column.cards} boardId={boardId} />
       <AddCard
         columnId={column.id}

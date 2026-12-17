@@ -1,9 +1,13 @@
 .activeTabBoard {
+  display: flex;
+  justify-content: space-between;
   background-color: var(--board-tab-color-active);
   border-radius: var(--border-radius);
   padding: var(--space-m);
 }
 .inactiveTabBoard {
+  display: flex;
+  justify-content: space-between;
   border-radius: var(--border-radius);
   padding: var(--space-m);
   color: var(--light-text-color);
@@ -19,4 +23,13 @@
   background-color: var(--panel-tabs-color);
   padding: var(--space-l);
   gap: var(--space-l);
+}
+
+.activeTabBoard:hover,
+.activeTabBoard:focus-within,
+.inactiveTabBoard:hover,
+.inactiveTabBoard:focus-within {
+  outline: var(--card-border-width) solid var(--card-border-hover);
+  outline-offset: var(--card-border-offset);
+  --additional-menu-opacity: 1;
 }

@@ -8,10 +8,11 @@ export interface BoardTabsProps {
 }
 
 function BoardTabs({ boards }: BoardTabsProps) {
+  const firstBoardId = boards[0].id;
   return (
     <div className={styles.boardTabs}>
       {boards.map((b) => (
-        <BoardTab board={b} key={b.id} />
+        <BoardTab board={b} key={b.id} forwardAfterDelete={firstBoardId} />
       ))}
       <AddBoard />
     </div>
