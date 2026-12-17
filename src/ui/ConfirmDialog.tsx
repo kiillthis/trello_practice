@@ -1,31 +1,37 @@
+import { createPortal } from "react-dom";
 import styles from "./ConfirmDialog.module.css";
 
-interface ConfirmDialog {
+interface ConfirmDialogProps {
   onDelete: () => void;
   onClose: () => void;
 }
-function ConfirmDialog(confirmDetails: ConfirmDialog) {
-  return (
-    <div className={styles.confirmationDialogOverlay}>
+function ConfirmDialog(confirmDetails: ConfirmDialogProps) {
+  return createPortal(
+    <div
+      className={styles.confirmationDialogOverlay}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) confirmDetails.onClose();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") confirmDetails.onClose();
+      }}
+    >
       <form
         className={styles.confirmationDialog}
         aria-label="Delete confirmation"
-        onBlur={confirmDetails.onClose}
-        onSubmit={(e) => {
-          e.preventDefault();
+        onSubmit={() => {
           confirmDetails.onDelete();
           confirmDetails.onClose();
         }}
       >
         <p>Are you sure to remove?</p>
-        <button type="submit" onMouseDown={(e) => e.preventDefault()}>
-          Yes.
-        </button>
+        <button type="submit">Delete.</button>
         <button type="button" autoFocus onClick={confirmDetails.onClose}>
-          No.
+          Cancel.
         </button>
       </form>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

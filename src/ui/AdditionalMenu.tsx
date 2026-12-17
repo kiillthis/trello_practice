@@ -1,7 +1,6 @@
 import { useState } from "react";
 import styles from "./AdditionalMenu.module.css";
 import ConfirmDialog from "./ConfirmDialog";
-import { createPortal } from "react-dom";
 
 interface AdditionalMenuProps {
   onSubmit: () => void;
@@ -10,21 +9,17 @@ interface AdditionalMenuProps {
 function AdditionalMenu({ onSubmit }: AdditionalMenuProps) {
   const [showModal, setShowModal] = useState(false);
 
-  function deleteEntity() {
-    onSubmit();
-  }
-
   return (
-    <div aria-label="Delete menu" className={styles.deleteMenu}>
-      <button onClick={() => setShowModal(true)}>...</button>
-      {showModal &&
-        createPortal(
-          <ConfirmDialog
-            onDelete={deleteEntity}
-            onClose={() => setShowModal(false)}
-          />,
-          document.body,
-        )}
+    <div className={styles.deleteMenu}>
+      <button aria-label="Delete card" onClick={() => setShowModal(true)}>
+        ...
+      </button>
+      {showModal && (
+        <ConfirmDialog
+          onDelete={() => onSubmit()}
+          onClose={() => setShowModal(false)}
+        />
+      )}
     </div>
   );
 }

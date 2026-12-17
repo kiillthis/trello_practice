@@ -5,7 +5,6 @@
   position: fixed;
   z-index: 100000;
   background: rgba(0, 0, 0, 0.5);
-  align-items: center;
   inset: 0;
 }
 
