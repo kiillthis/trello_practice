@@ -1,9 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getBoards, createBoard, deleteBoard, editBoard } from "../api/boards";
+import { keys } from "../api/keys";
 
 export function useBoards() {
   return useQuery({
-    queryKey: ["boards"],
+    queryKey: keys.boards,
     queryFn: getBoards,
   });
 }
@@ -14,7 +15,7 @@ export function useDeleteBoard() {
     mutationFn: deleteBoard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["boards"],
+        queryKey: [keys.boards],
       });
     },
     onError: (err) => {
@@ -29,7 +30,7 @@ export function useEditBoard() {
     mutationFn: editBoard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["boards"],
+        queryKey: [keys.boards],
       });
     },
     onError: (err) => {
@@ -43,7 +44,7 @@ export function useCreateBoard() {
   return useMutation({
     mutationFn: createBoard,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["boards"] });
+      queryClient.invalidateQueries({ queryKey: [keys.boards] });
     },
     onError: (err) => {
       console.error(err);

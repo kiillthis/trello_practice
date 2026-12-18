@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCard, deleteCard, editCard } from "../api/cards";
+import { keys } from "../api/keys";
 
 export function useDeleteCard(boardId: string) {
   const queryClient = useQueryClient();
@@ -7,7 +8,7 @@ export function useDeleteCard(boardId: string) {
     mutationFn: deleteCard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["columns", boardId],
+        queryKey: [keys.columnsByBoard(boardId)],
       });
     },
     onError: (err) => {
@@ -22,7 +23,7 @@ export function useEditCard(boardId: string) {
     mutationFn: editCard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["columns", boardId],
+        queryKey: [keys.columnsByBoard(boardId)],
       });
     },
     onError: (err) => {
@@ -36,7 +37,9 @@ export function useCreateCard(boardId: string) {
   return useMutation({
     mutationFn: createCard,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
+      queryClient.invalidateQueries({
+        queryKey: [keys.columnsByBoard(boardId)],
+      });
     },
     onError: (err) => {
       console.error(err);

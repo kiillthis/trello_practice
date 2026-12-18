@@ -5,10 +5,11 @@ import {
   deleteColumn,
   editColumn,
 } from "../api/columns";
+import { keys } from "../api/keys";
 
 export function useColumns(boardId: string) {
   return useQuery({
-    queryKey: ["columns", boardId],
+    queryKey: [keys.columnsByBoard(boardId)],
     queryFn: () => getColumns(boardId),
   });
 }
@@ -19,7 +20,7 @@ export function useDeleteColumn(boardId: string) {
     mutationFn: deleteColumn,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["columns", boardId],
+        queryKey: [keys.columnsByBoard(boardId)],
       });
     },
     onError: (err) => {
@@ -34,7 +35,7 @@ export function useEditColumn(boardId: string) {
     mutationFn: editColumn,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["columns", boardId],
+        queryKey: [keys.columnsByBoard(boardId)],
       });
     },
     onError: (err) => {
@@ -48,7 +49,9 @@ export function useCreateColumn(boardId: string) {
   return useMutation({
     mutationFn: createColumn,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["columns", boardId] });
+      queryClient.invalidateQueries({
+        queryKey: [keys.columnsByBoard(boardId)],
+      });
     },
     onError: (err) => {
       console.error(err);
