@@ -1,5 +1,5 @@
 import styles from "./AddCard.module.css";
-import useNewCardCreation from "../hooks/useNewCardCreation";
+import { useNewCardCreation } from "../hooks/cardHooks";
 import AddComponent from "../ui/AddComponent";
 
 interface AddCardProps {

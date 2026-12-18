@@ -1,4 +1,4 @@
-import useColumns from "../hooks/useColumns";
+import { useColumns } from "../hooks/columnHooks";
 import ColumnList from "../column/ColumnList";
 import ErrorMessage from "../ui/ErrorMessage";
 import EmptyState from "../ui/EmptyState";

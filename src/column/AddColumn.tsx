@@ -1,5 +1,5 @@
 import styles from "./AddColumn.module.css";
-import useNewColumnCreation from "../hooks/useNewColumnCreation";
+import { useNewColumnCreation } from "../hooks/columnHooks";
 import AddComponent from "../ui/AddComponent";
 
 interface AddColumnProps {

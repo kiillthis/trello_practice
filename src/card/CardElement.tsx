@@ -1,9 +1,9 @@
 import type { Card } from "./types";
 import styles from "./CardElement.module.css";
-import useEditCard from "../hooks/useEditCard";
+import { useEditCard } from "../hooks/cardHooks";
 import EditableTitle from "../ui/EditableTitle";
 import AdditionalMenu from "../ui/AdditionalMenu";
-import useDeleteCard from "../hooks/useDeleteCard";
+import { useDeleteCard } from "../hooks/cardHooks";
 
 export interface CardProps {
   card: Card;

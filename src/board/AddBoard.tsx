@@ -1,5 +1,5 @@
 import styles from "./AddBoard.module.css";
-import useNewBoardCreation from "../hooks/useNewBoardCreation";
+import { useNewBoardCreation } from "../hooks/boardHooks";
 import AddComponent from "../ui/AddComponent";
 import { useNavigate } from "react-router";
 
