@@ -4,9 +4,9 @@ import styles from "./ColumnElement.module.css";
 import EditableTitle from "../ui/EditableTitle";
 import AddCard from "../card/AddCard";
 import calculateNewCardPosition from "../utils/calculatePosition";
-import useEditColumn from "../hooks/useEditColumn";
+import { useEditColumn } from "../hooks/columnHooks";
 import AdditionalMenu from "../ui/AdditionalMenu";
-import useDeleteColumn from "../hooks/useDeleteColumn";
+import { useDeleteColumn } from "../hooks/columnHooks";
 
 export interface ColumnProps {
   column: Column;

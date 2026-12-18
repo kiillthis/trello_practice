@@ -1,4 +1,4 @@
-import useBoards from "../hooks/useBoards";
+import { useBoards } from "../hooks/boardHooks";
 import ErrorMessage from "../ui/ErrorMessage";
 import Spinner from "../ui/Spinner";
 import BoardPage from "./BoardPage";

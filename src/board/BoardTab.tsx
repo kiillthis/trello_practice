@@ -1,11 +1,11 @@
 import type { Board } from "./types";
-import useEditBoard from "../hooks/useEditBoard";
+import { useEditBoard } from "../hooks/boardHooks";
 import { useState } from "react";
 import TitleForm from "../ui/TitleForm";
 import { NavLink, useMatch, useNavigate } from "react-router";
 import styles from "./BoardTabs.module.css";
 import AdditionalMenu from "../ui/AdditionalMenu";
-import useDeleteBoard from "../hooks/useDeleteBoard";
+import { useDeleteBoard } from "../hooks/boardHooks";
 
 export interface BoardTabProps {
   board: Board;
