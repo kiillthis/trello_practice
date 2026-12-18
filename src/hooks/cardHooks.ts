@@ -8,7 +8,7 @@ export function useDeleteCard(boardId: string) {
     mutationFn: deleteCard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [keys.columnsByBoard(boardId)],
+        queryKey: keys.columnsByBoard(boardId),
       });
     },
     onError: (err) => {
@@ -23,7 +23,7 @@ export function useEditCard(boardId: string) {
     mutationFn: editCard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [keys.columnsByBoard(boardId)],
+        queryKey: keys.columnsByBoard(boardId),
       });
     },
     onError: (err) => {
@@ -38,7 +38,7 @@ export function useCreateCard(boardId: string) {
     mutationFn: createCard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [keys.columnsByBoard(boardId)],
+        queryKey: keys.columnsByBoard(boardId),
       });
     },
     onError: (err) => {

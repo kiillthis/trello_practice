@@ -15,7 +15,7 @@ export function useDeleteBoard() {
     mutationFn: deleteBoard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [keys.boards],
+        queryKey: keys.boards,
       });
     },
     onError: (err) => {
@@ -30,7 +30,7 @@ export function useEditBoard() {
     mutationFn: editBoard,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [keys.boards],
+        queryKey: keys.boards,
       });
     },
     onError: (err) => {
@@ -44,7 +44,7 @@ export function useCreateBoard() {
   return useMutation({
     mutationFn: createBoard,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [keys.boards] });
+      queryClient.invalidateQueries({ queryKey: keys.boards });
     },
     onError: (err) => {
       console.error(err);
