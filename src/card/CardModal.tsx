@@ -12,62 +12,47 @@ interface CardModalProps {
   card: Card;
 }
 
-type OmitUndefined<T> = {
-  [K in keyof T as undefined extends T[K] ? never : K]: T[K];
-} & {
-  [K in keyof T as undefined extends T[K] ? K : never]?: Exclude<
-    T[K],
-    undefined
-  >;
-};
-
-const omitUndefined = <T extends object>(obj: T) =>
-  Object.fromEntries(
-    Object.entries(obj).filter(([, v]) => v !== undefined),
-  ) as OmitUndefined<T>;
 const todayString = () => {
   const d = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-const schema = z
-  .object({
+const createSchema = (card?: Card) =>
+  z.object({
     title: z.string().min(5, "Card title must have at least 5 characters"),
     description: z
       .string()
-      .optional()
-      .transform((s) => (s?.trim() ? s : undefined))
-      .refine((s) => s === undefined || s.length >= 4, {
+      .nullish()
+      .transform((s) => (s?.trim() ? s : null))
+      .refine((s) => s === null || s.length >= 4, {
         message: "Description must have at least 4 characters",
       }),
     due_date: z
       .string()
-      .optional()
-      .transform((s) => (s ? s : undefined))
-      .refine((s) => s === undefined || s >= todayString(), {
+      .nullish()
+      .transform((s) => (s ? s : null))
+      .refine((s) => s === null || s === card?.due_date || s >= todayString(), {
         message: "Due date cannot be in the past",
       }),
-  })
-  .transform(omitUndefined);
+  });
 
-type FormInput = z.input<typeof schema>;
-type FormOutput = z.output<typeof schema>;
+type CardSchema = ReturnType<typeof createSchema>;
+type FormInput = z.input<CardSchema>;
+type FormOutput = z.output<CardSchema>;
 
 function CardModal({ onClose, card, onSubmit }: CardModalProps) {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormInput, any, FormOutput>({
+  } = useForm<FormInput, unknown, FormOutput>({
     mode: "onChange",
-    resolver: zodResolver(schema),
+    resolver: zodResolver(createSchema(card)),
     defaultValues: {
       title: card?.title ?? "",
       description: card?.description ?? "",
-      due_date: card?.due_date
-        ? new Date(card.due_date).toISOString().slice(0, 10)
-        : "",
+      due_date: card?.due_date ?? "",
     },
   });
 

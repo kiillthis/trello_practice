@@ -19,8 +19,16 @@ function CardElement({ card, boardId }: CardProps) {
 
   return (
     <>
-      <li className={styles.card} onClick={() => setIsOpen(true)}>
-        <p>{card.title}</p>
+      <li className={styles.card}>
+        <button
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setIsOpen(true);
+            }
+          }}
+        >
+          {card.title}
+        </button>
         <AdditionalMenu
           ariaLabel={"Delete card"}
           text={"Are you sure you want to remove the card?"}
