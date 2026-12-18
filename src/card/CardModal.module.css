@@ -1,0 +1,21 @@
+.cardModalOverlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 100000;
+  background: rgba(0, 0, 0, 0.5);
+  inset: 0;
+}
+
+.cardModal {
+  border-radius: var(--border-radius);
+  background-color: var(--card-color);
+  width: 50%;
+  height: 50%;
+  outline: solid var(--board-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}

@@ -7,7 +7,7 @@ export interface NewCard {
 }
 
 export interface EditCard {
-  card: Pick<Card, "title">;
+  card: Partial<Card>;
   cardId: string;
 }
 
