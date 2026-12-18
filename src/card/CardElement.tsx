@@ -1,9 +1,11 @@
 import type { Card } from "./types";
 import styles from "./CardElement.module.css";
 import { useEditCard } from "../hooks/cardHooks";
-import EditableTitle from "../ui/EditableTitle";
 import AdditionalMenu from "../ui/AdditionalMenu";
 import { useDeleteCard } from "../hooks/cardHooks";
+import { useState } from "react";
+import CardModal from "./CardModal";
+import type { EditCard } from "../api/cards";
 
 export interface CardProps {
   card: Card;
@@ -13,28 +15,30 @@ export interface CardProps {
 function CardElement({ card, boardId }: CardProps) {
   const { mutate } = useEditCard(boardId);
   const { mutate: deleteCard } = useDeleteCard(boardId);
-
-  function buildNewCard(newTitle: string) {
-    return {
-      card: {
-        title: newTitle,
-      },
-      cardId: card.id,
-    };
-  }
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <li className={styles.card}>
-      <EditableTitle
-        title={card.title}
-        onSubmit={(title) => mutate(buildNewCard(title))}
-      />
-      <AdditionalMenu
-        ariaLabel={"Delete card"}
-        text={"Are you sure you want to remove the card?"}
-        onSubmit={() => deleteCard(card.id)}
-      />
-    </li>
+    <>
+      <li className={styles.card} onClick={() => setIsOpen(true)}>
+        <p>{card.title}</p>
+        <AdditionalMenu
+          ariaLabel={"Delete card"}
+          text={"Are you sure you want to remove the card?"}
+          onSubmit={() => deleteCard(card.id)}
+        />
+        {/* <EditableTitle
+          title={card.title}
+          onSubmit={(title) => mutate(buildNewCard(title))}
+        /> */}
+      </li>
+      {isOpen && (
+        <CardModal
+          onClose={() => setIsOpen(false)}
+          card={card}
+          onSubmit={(newCard: EditCard) => mutate(newCard)}
+        />
+      )}
+    </>
   );
 }
 
