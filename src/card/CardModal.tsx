@@ -20,7 +20,7 @@ const todayString = () => {
 
 const createSchema = (card?: Card) =>
   z.object({
-    title: z.string().min(5, "Card title must have at least 5 characters"),
+    title: z.string().trim().min(1, "Title is required"),
     description: z
       .string()
       .nullish()
@@ -56,23 +56,8 @@ function CardModal({ onClose, card, onSubmit }: CardModalProps) {
     },
   });
 
-  function buildNewCard(
-    newTitle?: string,
-    description?: string,
-    dueDate?: string,
-  ) {
-    return {
-      card: {
-        title: newTitle,
-        description: description,
-        due_date: dueDate,
-      },
-      cardId: card.id,
-    };
-  }
-
   const saveChanges = (data: FormOutput) => {
-    onSubmit(buildNewCard(data.title, data.description, data.due_date));
+    onSubmit({ card: data, cardId: card.id });
     onClose();
   };
 

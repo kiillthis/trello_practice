@@ -21,10 +21,8 @@ function CardElement({ card, boardId }: CardProps) {
     <>
       <li className={styles.card}>
         <button
-          onClick={(e) => {
-            if (e.target === e.currentTarget) {
-              setIsOpen(true);
-            }
+          onClick={() => {
+            setIsOpen(true);
           }}
         >
           {card.title}
