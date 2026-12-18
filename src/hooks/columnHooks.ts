@@ -1,5 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import getColumns, { createColumn, deleteColumn, editColumn } from "../api/columns";
+import {
+  getColumns,
+  createColumn,
+  deleteColumn,
+  editColumn,
+} from "../api/columns";
 
 export function useColumns(boardId: string) {
   return useQuery({
@@ -38,7 +43,7 @@ export function useEditColumn(boardId: string) {
   });
 }
 
-export function useNewColumnCreation(boardId: string) {
+export function useCreateColumn(boardId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createColumn,

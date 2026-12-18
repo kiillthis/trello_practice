@@ -31,7 +31,7 @@ export function useEditCard(boardId: string) {
   });
 }
 
-export function useNewCardCreation(boardId: string) {
+export function useCreateCard(boardId: string) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createCard,

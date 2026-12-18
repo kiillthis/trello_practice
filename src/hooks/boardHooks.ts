@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import getBoards, { createBoard, deleteBoard, editBoard } from "../api/boards";
+import { getBoards, createBoard, deleteBoard, editBoard } from "../api/boards";
 
 export function useBoards() {
   return useQuery({
@@ -38,7 +38,7 @@ export function useEditBoard() {
   });
 }
 
-export function useNewBoardCreation() {
+export function useCreateBoard() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createBoard,

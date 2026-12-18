@@ -1,5 +1,5 @@
 import styles from "./AddCard.module.css";
-import { useNewCardCreation } from "../hooks/cardHooks";
+import { useCreateCard } from "../hooks/cardHooks";
 import AddComponent from "../ui/AddComponent";
 
 interface AddCardProps {
@@ -9,7 +9,7 @@ interface AddCardProps {
 }
 
 function AddCard({ columnId, newPosition, boardId }: AddCardProps) {
-  const { mutate } = useNewCardCreation(boardId);
+  const { mutate } = useCreateCard(boardId);
 
   function buildNewCard(input: string) {
     return {

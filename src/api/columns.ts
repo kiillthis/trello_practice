@@ -11,7 +11,7 @@ export interface EditColumn {
   columnId: string;
 }
 
-export default async function getColumns(boardId: string): Promise<Column[]> {
+export async function getColumns(boardId: string): Promise<Column[]> {
   const { data, error } = await supabase
     .from("columns")
     .select("*, cards (*)")

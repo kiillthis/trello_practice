@@ -1,5 +1,5 @@
 import styles from "./AddColumn.module.css";
-import { useNewColumnCreation } from "../hooks/columnHooks";
+import { useCreateColumn } from "../hooks/columnHooks";
 import AddComponent from "../ui/AddComponent";
 
 interface AddColumnProps {
@@ -8,7 +8,7 @@ interface AddColumnProps {
 }
 
 function AddColumn({ newPosition, boardId }: AddColumnProps) {
-  const { mutate } = useNewColumnCreation(boardId);
+  const { mutate } = useCreateColumn(boardId);
 
   function buildNewColumn(input: string) {
     return {

@@ -6,7 +6,7 @@ export interface EditBoard {
   boardId: string;
 }
 
-export default async function getBoards(): Promise<Board[]> {
+export async function getBoards(): Promise<Board[]> {
   const { data, error } = await supabase
     .from("boards")
     .select("*")
