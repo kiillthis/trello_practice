@@ -7,15 +7,26 @@ import calculateNewCardPosition from "../utils/calculatePosition";
 import { useEditColumn } from "../hooks/columnHooks";
 import AdditionalMenu from "../ui/AdditionalMenu";
 import { useDeleteColumn } from "../hooks/columnHooks";
+import { CollisionPriority } from "@dnd-kit/abstract";
+import { useSortable } from "@dnd-kit/react/sortable";
 
 export interface ColumnProps {
   column: Column;
   boardId: string;
+  index: number;
 }
 
-function ColumnElement({ column, boardId }: ColumnProps) {
+function ColumnElement({ column, boardId, index }: ColumnProps) {
   const { mutate } = useEditColumn(boardId);
   const { mutate: deleteColumn } = useDeleteColumn(boardId);
+  const { ref } = useSortable({
+    id: column.id,
+    index,
+    type: "column",
+    accept: ["card", "column"],
+    group: column.id,
+    collisionPriority: CollisionPriority.Low,
+  });
 
   function buildNewColumn(newTitle: string) {
     return {
@@ -26,7 +37,7 @@ function ColumnElement({ column, boardId }: ColumnProps) {
     };
   }
   return (
-    <div className={styles.columnElement}>
+    <div className={styles.columnElement} ref={ref}>
       <div className={styles.columnElementHeader}>
         <EditableTitle
           title={column.title}

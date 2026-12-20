@@ -10,8 +10,8 @@ export interface CardListProps {
 function CardList({ cardList, boardId }: CardListProps) {
   return (
     <ul className={styles.cardList}>
-      {cardList.map((c) => (
-        <CardElement card={c} boardId={boardId} key={c.id} />
+      {cardList.map((c, index) => (
+        <CardElement card={c} boardId={boardId} key={c.id} index={index} />
       ))}
     </ul>
   );
