@@ -14,12 +14,12 @@ export function calculateNewCardDBPosition(
 ): number {
   // in the start
 
-  if (index === 0) {
+  if (cards.length === 1) {
+    return cards[0].position;
+  } else if (index === 0) {
     return cards[1].position - 1;
   } else if (cards.length - 1 === index) {
     return cards[cards.length - 2].position + 1;
-  } else if (cards.length === 0) {
-    return 0;
   } else {
     return (cards[index - 1].position + cards[index + 1].position) / 2;
   }

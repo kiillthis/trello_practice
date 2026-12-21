@@ -2,7 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCard, deleteCard, editCard, type EditCard } from "../api/cards";
 import { keys } from "../api/keys";
 import type { Column } from "../column/types";
-import type { Card } from "../card/types";
 
 export function useDeleteCard(boardId: string) {
   const queryClient = useQueryClient();
