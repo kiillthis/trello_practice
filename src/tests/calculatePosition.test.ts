@@ -36,6 +36,10 @@ describe("calculateCardPosition", () => {
   test("Position for a moved card to the middle", () => {
     expect(calculateNewCardDBPosition(cards, 3)).toBe(5);
   });
+
+  test("Position for a moved card to emtpy column", () => {
+    expect(calculateNewCardDBPosition([], 0)).toBe(0);
+  });
 });
 
 function populateArray() {

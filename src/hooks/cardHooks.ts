@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createCard, deleteCard, editCard, type EditCard } from "../api/cards";
 import { keys } from "../api/keys";
 import type { Column } from "../column/types";
+import type { Card } from "../card/types";
 
 export function useDeleteCard(boardId: string) {
   const queryClient = useQueryClient();
@@ -61,12 +62,25 @@ export function useMoveCard(boardId: string) {
       const previous = queryClient.getQueryData<Column[]>(key);
 
       queryClient.setQueryData<Column[]>(key, (old) => {
-        old?.map((column) => ({
-          ...column,
-          cards: column.cards
-            .map((c) => (c.id === cardId ? { ...c, ...card } : c))
-            .sort((a, b) => a.position - b.position),
-        }));
+        if (!old) return old;
+
+        const movedCard = old
+          .flatMap((column) => column.cards)
+          .find((c) => c.id === cardId);
+        if (!movedCard) return old;
+
+        const updatedCard = { ...movedCard, ...card };
+
+        return old.map((column) => {
+          const cards = column.cards.filter((c) => c.id !== cardId);
+
+          if (column.id === updatedCard.column_id) {
+            cards.push(updatedCard);
+            cards.sort((a, b) => a.position - b.position);
+          }
+
+          return { ...column, cards };
+        });
       });
 
       return { previous };

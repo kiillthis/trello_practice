@@ -53,13 +53,14 @@ function BoardPage({ boardId }: BoardPageProps) {
                 position: newDBPosition,
               },
             });
+            return;
           }
 
           const oldColIn = columns.findIndex(
             (column) => column.id === initialGroup,
           );
-
-          const [moved] = columns[oldColIn].cards.splice(initialIndex, 1);
+          const prevColCards = [...columns[oldColIn].cards];
+          const moved = prevColCards[initialIndex];
 
           const targetColIn = columns.findIndex(
             (column) => column.id === group,
@@ -78,17 +79,6 @@ function BoardPage({ boardId }: BoardPageProps) {
               column_id: columns[targetColIn].id,
             },
           });
-
-          // Cross-group transfer
-          // const sourceItems = [...items[initialGroup]];
-          // const [removed] = sourceItems.splice(initialIndex, 1);
-          // const targetItems = [...items[group]];
-          // targetItems.splice(index, 0, removed);
-          // return {
-          //   ...items,
-          //   [initialGroup]: sourceItems,
-          //   [group]: targetItems,
-          // };
         }
       }}
     >
