@@ -24,7 +24,6 @@ function ColumnElement({ column, boardId, index }: ColumnProps) {
     index,
     type: "column",
     accept: ["card", "column"],
-    group: column.id,
     collisionPriority: CollisionPriority.Low,
   });
 
