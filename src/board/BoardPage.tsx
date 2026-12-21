@@ -8,6 +8,10 @@ import { DragDropProvider } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { calculateNewCardDBPosition } from "../utils/calculatePosition";
 import { useMoveCard } from "../hooks/cardHooks";
+import { useRef } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import type { Column } from "../column/types";
+import { keys } from "../api/keys";
 
 export interface BoardPageProps {
   boardId: string;
@@ -16,7 +20,11 @@ export interface BoardPageProps {
 function BoardPage({ boardId }: BoardPageProps) {
   const { isLoading, data: columns, error } = useColumns(boardId);
 
+  const queryClient = useQueryClient();
+  const key = keys.columnsByBoard(boardId);
+
   const { mutate } = useMoveCard(boardId);
+  const snapshot = useRef(structuredClone(columns));
 
   if (error) return <ErrorMessage />;
   if (isLoading) return <Spinner />;
@@ -24,8 +32,40 @@ function BoardPage({ boardId }: BoardPageProps) {
 
   return (
     <DragDropProvider
+      onDragStart={() => {
+        snapshot.current = structuredClone(columns);
+      }}
+      onDragOver={(event) => {
+        const { source } = event.operation;
+
+        if (source?.type !== "card") return;
+
+        if (isSortable(source)) {
+          const cardId = source.id;
+
+          queryClient.setQueryData<Column[]>(key, (old) => {
+            if (!old) return old;
+
+            const movedCard = old
+              .flatMap((column) => column.cards)
+              .find((c) => c.id === cardId);
+            if (!movedCard) return old;
+
+            return old.map((column) => {
+              const cards = column.cards.filter((c) => c.id !== cardId);
+
+              if (column.id === movedCard.column_id) {
+                cards.splice(source.index, 0, movedCard);
+              }
+
+              return { ...column, cards };
+            });
+          });
+        }
+      }}
       onDragEnd={(event) => {
         if (event.canceled) {
+          queryClient.setQueryData(key, snapshot);
           return;
         }
 
