@@ -44,7 +44,7 @@ function BoardPage({ boardId }: BoardPageProps) {
             const cards = [...columns[colIn].cards];
 
             const [moved] = cards.splice(initialIndex, 1);
-            cards.splice(initialIndex, 0, moved);
+            cards.splice(index, 0, moved);
             const newDBPosition = calculateNewCardDBPosition(cards, index);
 
             mutate({
