@@ -60,14 +60,14 @@ export function useMoveCard(boardId: string) {
 
       const previous = queryClient.getQueryData<Column[]>(key);
 
-      queryClient.setQueryData<Column[]>(key, (old) =>
+      queryClient.setQueryData<Column[]>(key, (old) => {
         old?.map((column) => ({
           ...column,
           cards: column.cards
             .map((c) => (c.id === cardId ? { ...c, ...card } : c))
             .sort((a, b) => a.position - b.position),
-        })),
-      );
+        }));
+      });
 
       return { previous };
     },

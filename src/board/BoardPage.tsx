@@ -55,6 +55,30 @@ function BoardPage({ boardId }: BoardPageProps) {
             });
           }
 
+          const oldColIn = columns.findIndex(
+            (column) => column.id === initialGroup,
+          );
+
+          const [moved] = columns[oldColIn].cards.splice(initialIndex, 1);
+
+          const targetColIn = columns.findIndex(
+            (column) => column.id === group,
+          );
+
+          const cards = [...columns[targetColIn].cards];
+
+          cards.splice(index, 0, moved);
+
+          const newDBPosition = calculateNewCardDBPosition(cards, index);
+
+          mutate({
+            cardId: moved.id,
+            card: {
+              position: newDBPosition,
+              column_id: columns[targetColIn].id,
+            },
+          });
+
           // Cross-group transfer
           // const sourceItems = [...items[initialGroup]];
           // const [removed] = sourceItems.splice(initialIndex, 1);
