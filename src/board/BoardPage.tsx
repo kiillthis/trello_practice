@@ -43,6 +43,9 @@ function BoardPage({ boardId }: BoardPageProps) {
         if (isSortable(source)) {
           const cardId = source.id;
 
+          const targetColumnId = source.group;
+          if (typeof targetColumnId !== "string") return;
+
           queryClient.setQueryData<Column[]>(key, (old) => {
             if (!old) return old;
 
@@ -51,11 +54,13 @@ function BoardPage({ boardId }: BoardPageProps) {
               .find((c) => c.id === cardId);
             if (!movedCard) return old;
 
+            const updatedCard = { ...movedCard, column_id: targetColumnId };
+
             return old.map((column) => {
               const cards = column.cards.filter((c) => c.id !== cardId);
 
-              if (column.id === movedCard.column_id) {
-                cards.splice(source.index, 0, movedCard);
+              if (column.id === updatedCard.column_id) {
+                cards.splice(source.index, 0, updatedCard);
               }
 
               return { ...column, cards };
@@ -65,58 +70,47 @@ function BoardPage({ boardId }: BoardPageProps) {
       }}
       onDragEnd={(event) => {
         if (event.canceled) {
-          queryClient.setQueryData(key, snapshot);
+          queryClient.setQueryData(key, snapshot.current);
           return;
         }
 
         const { source } = event.operation;
 
+        if (source?.type !== "card") return;
+
         if (isSortable(source)) {
           const { initialIndex, index, initialGroup, group } = source;
 
-          if (initialGroup == null || group == null) return;
+          const columnsFromCache = queryClient.getQueryData<Column[]>(key);
 
-          if (initialGroup === group) {
-            if (initialIndex === index) {
-              return;
-            }
-            const colIn = columns.findIndex((c) => c.id === initialGroup);
-            const cards = [...columns[colIn].cards];
+          const targetColumnId = group;
+          if (typeof targetColumnId !== "string") return;
 
-            const [moved] = cards.splice(initialIndex, 1);
-            cards.splice(index, 0, moved);
-            const newDBPosition = calculateNewCardDBPosition(cards, index);
+          if (!columnsFromCache) return;
 
-            mutate({
-              cardId: moved.id,
-              card: {
-                position: newDBPosition,
-              },
-            });
-            return;
-          }
+          if (initialGroup === targetColumnId && initialIndex === index) return;
 
-          const oldColIn = columns.findIndex(
-            (column) => column.id === initialGroup,
+          const targetCol = columnsFromCache.find(
+            (c) => c.id === targetColumnId,
           );
-          const prevColCards = [...columns[oldColIn].cards];
-          const moved = prevColCards[initialIndex];
+          if (!targetCol) return;
 
-          const targetColIn = columns.findIndex(
-            (column) => column.id === group,
+          const cards = targetCol.cards;
+
+          const card = cards.find((c) => c.id === source.id);
+
+          if (!card) return;
+
+          const newDBPosition = calculateNewCardDBPosition(
+            cards,
+            cards.indexOf(card),
           );
-
-          const cards = [...columns[targetColIn].cards];
-
-          cards.splice(index, 0, moved);
-
-          const newDBPosition = calculateNewCardDBPosition(cards, index);
 
           mutate({
-            cardId: moved.id,
+            cardId: card.id,
             card: {
               position: newDBPosition,
-              column_id: columns[targetColIn].id,
+              column_id: targetColumnId,
             },
           });
         }
