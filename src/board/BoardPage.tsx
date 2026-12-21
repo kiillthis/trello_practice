@@ -7,6 +7,7 @@ import styles from "./BoardPage.module.css";
 import { DragDropProvider } from "@dnd-kit/react";
 import { isSortable } from "@dnd-kit/react/sortable";
 import { calculateNewCardDBPosition } from "../utils/calculatePosition";
+import { useMoveCard } from "../hooks/cardHooks";
 
 export interface BoardPageProps {
   boardId: string;
@@ -15,11 +16,12 @@ export interface BoardPageProps {
 function BoardPage({ boardId }: BoardPageProps) {
   const { isLoading, data: columns, error } = useColumns(boardId);
 
+  const { mutate } = useMoveCard(boardId);
+
   if (error) return <ErrorMessage />;
   if (isLoading) return <Spinner />;
   if (!columns) return <EmptyState />;
 
-  const columnsCopy = [...columns];
   return (
     <DragDropProvider
       onDragEnd={(event) => {
@@ -38,22 +40,21 @@ function BoardPage({ boardId }: BoardPageProps) {
             if (initialIndex === index) {
               return;
             }
+            const colIn = columns.findIndex((c) => c.id === initialGroup);
+            const cards = [...columns[colIn].cards];
 
-            const currentColumn =
-              columns[columns.findIndex((c) => c.id === initialGroup)];
+            const [moved] = cards.splice(initialIndex, 1);
+            cards.splice(initialIndex, 0, moved);
+            const newDBPosition = calculateNewCardDBPosition(cards, index);
 
-            const [moved] = currentColumn.cards.splice(index, 1);
-            currentColumn.cards.splice(initialIndex, 0, moved);
-            const newDBPosition = calculateNewCardDBPosition(
-              currentColumn.cards,
-              index,
-            );
-            currentColumn.cards[index].position = newDBPosition;
+            mutate({
+              cardId: moved.id,
+              card: {
+                position: newDBPosition,
+              },
+            });
           }
 
-          console.log(`initial group = ${initialGroup}, new group = ${group}`);
-          console.log(`initial index = ${initialIndex}, new index = ${index}`);
-          console.log("different column");
           // Cross-group transfer
           // const sourceItems = [...items[initialGroup]];
           // const [removed] = sourceItems.splice(initialIndex, 1);
