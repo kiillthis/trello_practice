@@ -12,6 +12,8 @@
     "test:ui": "vitest --ui"
   },
   "dependencies": {
+    "@dnd-kit/abstract": "^0.5.4",
+    "@dnd-kit/helpers": "^0.5.4",
     "@dnd-kit/react": "^0.5.4",
     "@hookform/resolvers": "^7.0.22",
     "@supabase/supabase-js": "^2.120.0",

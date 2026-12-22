@@ -54,44 +54,12 @@ export function useMoveCard(boardId: string) {
 
   return useMutation({
     mutationFn: editCard,
-
-    onMutate: async ({ cardId, card }: EditCard) => {
+    onMutate: async () => {
       await queryClient.cancelQueries({ queryKey: key });
-
-      const previous = queryClient.getQueryData<Column[]>(key);
-
-      queryClient.setQueryData<Column[]>(key, (old) => {
-        if (!old) return old;
-
-        const movedCard = old
-          .flatMap((column) => column.cards)
-          .find((c) => c.id === cardId);
-        if (!movedCard) return old;
-
-        const updatedCard = { ...movedCard, ...card };
-
-        return old.map((column) => {
-          const cards = column.cards.filter((c) => c.id !== cardId);
-
-          if (column.id === updatedCard.column_id) {
-            cards.push(updatedCard);
-            cards.sort((a, b) => a.position - b.position);
-          }
-
-          return { ...column, cards };
-        });
-      });
-
-      return { previous };
     },
-
-    onError: (err, _variables, context) => {
+    onError: (err) => {
       console.error(err);
-      if (context?.previous) {
-        queryClient.setQueryData(key, context.previous);
-      }
     },
-
     onSettled: () => {
       queryClient.invalidateQueries({ queryKey: key });
     },

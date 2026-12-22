@@ -1,17 +1,17 @@
+import { useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { DragDropProvider } from "@dnd-kit/react";
+import { move } from "@dnd-kit/helpers";
 import { useColumns } from "../hooks/columnHooks";
+import { useMoveCard } from "../hooks/cardHooks";
+import { keys } from "../api/keys";
+import { calculateNewCardDBPosition } from "../utils/calculatePosition";
+import type { Column } from "../column/types";
 import ColumnList from "../column/ColumnList";
 import ErrorMessage from "../ui/ErrorMessage";
 import EmptyState from "../ui/EmptyState";
 import Spinner from "../ui/Spinner";
 import styles from "./BoardPage.module.css";
-import { DragDropProvider } from "@dnd-kit/react";
-import { isSortable } from "@dnd-kit/react/sortable";
-import { calculateNewCardDBPosition } from "../utils/calculatePosition";
-import { useMoveCard } from "../hooks/cardHooks";
-import { useRef } from "react";
-import { useQueryClient } from "@tanstack/react-query";
-import type { Column } from "../column/types";
-import { keys } from "../api/keys";
 
 export interface BoardPageProps {
   boardId: string;
@@ -19,105 +19,110 @@ export interface BoardPageProps {
 
 function BoardPage({ boardId }: BoardPageProps) {
   const { isLoading, data: columns, error } = useColumns(boardId);
-
+  const { mutate } = useMoveCard(boardId);
   const queryClient = useQueryClient();
   const key = keys.columnsByBoard(boardId);
 
-  const { mutate } = useMoveCard(boardId);
-  const snapshot = useRef(structuredClone(columns));
+  const [dragColumns, setDragColumns] = useState<Column[] | null>(null);
+  const dragRef = useRef<Column[] | null>(null);
+
+  function setDrag(next: Column[] | null) {
+    dragRef.current = next;
+    setDragColumns(next);
+  }
 
   if (error) return <ErrorMessage />;
   if (isLoading) return <Spinner />;
   if (!columns) return <EmptyState />;
 
+  const visibleColumns = dragColumns ?? columns;
+
   return (
     <DragDropProvider
       onDragStart={() => {
-        snapshot.current = structuredClone(columns);
+        setDrag(columns);
       }}
       onDragOver={(event) => {
         const { source } = event.operation;
-
         if (source?.type !== "card") return;
 
-        if (isSortable(source)) {
-          const cardId = source.id;
+        const old = dragRef.current;
+        if (!old) return;
 
-          const targetColumnId = source.group;
-          if (typeof targetColumnId !== "string") return;
+        const cardsByColumn = Object.fromEntries(
+          old.map((column) => [column.id, column.cards]),
+        );
 
-          queryClient.setQueryData<Column[]>(key, (old) => {
-            if (!old) return old;
+        const next = move(cardsByColumn, event);
+        if (next === cardsByColumn) return;
 
-            const movedCard = old
-              .flatMap((column) => column.cards)
-              .find((c) => c.id === cardId);
-            if (!movedCard) return old;
-
-            const updatedCard = { ...movedCard, column_id: targetColumnId };
-
-            return old.map((column) => {
-              const cards = column.cards.filter((c) => c.id !== cardId);
-
-              if (column.id === updatedCard.column_id) {
-                cards.splice(source.index, 0, updatedCard);
-              }
-
-              return { ...column, cards };
-            });
-          });
-        }
+        setDrag(
+          old.map((column) => ({
+            ...column,
+            cards: next[column.id].map((c) =>
+              c.column_id === column.id ? c : { ...c, column_id: column.id },
+            ),
+          })),
+        );
       }}
       onDragEnd={(event) => {
-        if (event.canceled) {
-          queryClient.setQueryData(key, snapshot.current);
+        const finalColumns = dragRef.current;
+        const { source } = event.operation;
+
+        if (event.canceled || !finalColumns || source?.type !== "card") {
+          setDrag(null);
           return;
         }
 
-        const { source } = event.operation;
-
-        if (source?.type !== "card") return;
-
-        if (isSortable(source)) {
-          const { initialIndex, index, initialGroup, group } = source;
-
-          const columnsFromCache = queryClient.getQueryData<Column[]>(key);
-
-          const targetColumnId = group;
-          if (typeof targetColumnId !== "string") return;
-
-          if (!columnsFromCache) return;
-
-          if (initialGroup === targetColumnId && initialIndex === index) return;
-
-          const targetCol = columnsFromCache.find(
-            (c) => c.id === targetColumnId,
-          );
-          if (!targetCol) return;
-
-          const cards = targetCol.cards;
-
-          const card = cards.find((c) => c.id === source.id);
-
-          if (!card) return;
-
-          const newDBPosition = calculateNewCardDBPosition(
-            cards,
-            cards.indexOf(card),
-          );
-
-          mutate({
-            cardId: card.id,
-            card: {
-              position: newDBPosition,
-              column_id: targetColumnId,
-            },
-          });
+        const targetCol = finalColumns.find((column) =>
+          column.cards.some((c) => c.id === source.id),
+        );
+        const originalCol = columns.find((column) =>
+          column.cards.some((c) => c.id === source.id),
+        );
+        if (!targetCol || !originalCol) {
+          setDrag(null);
+          return;
         }
+
+        const cardIndex = targetCol.cards.findIndex((c) => c.id === source.id);
+        const originalIndex = originalCol.cards.findIndex(
+          (c) => c.id === source.id,
+        );
+
+        if (targetCol.id === originalCol.id && cardIndex === originalIndex) {
+          setDrag(null);
+          return;
+        }
+
+        const newPosition = calculateNewCardDBPosition(
+          targetCol.cards,
+          cardIndex,
+        );
+
+        queryClient.setQueryData<Column[]>(
+          key,
+          finalColumns.map((column) =>
+            column.id !== targetCol.id
+              ? column
+              : {
+                  ...column,
+                  cards: column.cards.map((c) =>
+                    c.id === source.id ? { ...c, position: newPosition } : c,
+                  ),
+                },
+          ),
+        );
+        setDrag(null);
+
+        mutate({
+          cardId: String(source.id),
+          card: { position: newPosition, column_id: targetCol.id },
+        });
       }}
     >
       <div className={styles.boardPage}>
-        <ColumnList columns={columns} boardId={boardId} />
+        <ColumnList columns={visibleColumns} boardId={boardId} />
       </div>
     </DragDropProvider>
   );
