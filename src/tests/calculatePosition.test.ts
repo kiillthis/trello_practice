@@ -21,7 +21,7 @@ describe("calculatePosition", () => {
   });
 });
 
-describe("calculateCardPosition", () => {
+describe("calculatePosition", () => {
   const positions: number[] = populateArray();
 
   test("Position for a moved card or column to the beginning", () => {

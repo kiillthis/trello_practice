@@ -35,10 +35,8 @@ export function useEditColumn(boardId: string) {
 
   return useMutation({
     mutationFn: editColumn,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: keys.columnsByBoard(boardId),
-      });
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: key });
     },
     onError: (err) => {
       console.error(err);
