@@ -7,7 +7,7 @@ export interface NewColumn {
 }
 
 export interface EditColumn {
-  column: Pick<Column, "title">;
+  column: Partial<Pick<Column, "title" | "position">>;
   columnId: string;
 }
 

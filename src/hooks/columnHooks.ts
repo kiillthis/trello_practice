@@ -31,15 +31,18 @@ export function useDeleteColumn(boardId: string) {
 
 export function useEditColumn(boardId: string) {
   const queryClient = useQueryClient();
+  const key = keys.columnsByBoard(boardId);
+
   return useMutation({
     mutationFn: editColumn,
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: keys.columnsByBoard(boardId),
-      });
+    onMutate: async () => {
+      await queryClient.cancelQueries({ queryKey: key });
     },
     onError: (err) => {
       console.error(err);
+    },
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: key });
     },
   });
 }
