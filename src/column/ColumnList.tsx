@@ -11,8 +11,8 @@ export interface ColumnListProps {
 function ColumnList({ columns, boardId }: ColumnListProps) {
   return (
     <div className={styles.columnList}>
-      {columns.map((c) => (
-        <ColumnElement column={c} key={c.id} boardId={boardId} />
+      {columns.map((c, index) => (
+        <ColumnElement column={c} key={c.id} boardId={boardId} index={index} />
       ))}
       <AddColumn
         boardId={boardId}
