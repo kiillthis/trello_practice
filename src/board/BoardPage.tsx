@@ -5,7 +5,7 @@ import { move } from "@dnd-kit/helpers";
 import { useColumns } from "../hooks/columnHooks";
 import { useMoveCard } from "../hooks/cardHooks";
 import { keys } from "../api/keys";
-import { calculateNewCardDBPosition } from "../utils/calculatePosition";
+import { calculateNewDBPosition } from "../utils/calculatePosition";
 import type { Column } from "../column/types";
 import ColumnList from "../column/ColumnList";
 import ErrorMessage from "../ui/ErrorMessage";
@@ -95,8 +95,8 @@ function BoardPage({ boardId }: BoardPageProps) {
           return;
         }
 
-        const newPosition = calculateNewCardDBPosition(
-          targetCol.cards,
+        const newPosition = calculateNewDBPosition(
+          targetCol.cards.map((c) => c.position),
           cardIndex,
         );
 

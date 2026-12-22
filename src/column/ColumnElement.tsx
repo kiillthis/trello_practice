@@ -19,7 +19,7 @@ export interface ColumnProps {
 function ColumnElement({ column, boardId, index }: ColumnProps) {
   const { mutate } = useEditColumn(boardId);
   const { mutate: deleteColumn } = useDeleteColumn(boardId);
-  const { ref } = useSortable({
+  const { ref, handleRef } = useSortable({
     id: column.id,
     index,
     type: "column",
@@ -37,7 +37,7 @@ function ColumnElement({ column, boardId, index }: ColumnProps) {
   }
   return (
     <div className={styles.columnElement} ref={ref}>
-      <div className={styles.columnElementHeader}>
+      <div className={styles.columnElementHeader} ref={handleRef}>
         <EditableTitle
           title={column.title}
           onSubmit={(title) => mutate(buildNewColumn(title))}
