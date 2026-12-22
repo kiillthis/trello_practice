@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { DragDropProvider } from "@dnd-kit/react";
 import { move } from "@dnd-kit/helpers";
-import { useColumns } from "../hooks/columnHooks";
+import { useColumns, useEditColumn } from "../hooks/columnHooks";
 import { useMoveCard } from "../hooks/cardHooks";
 import { keys } from "../api/keys";
 import { calculateNewDBPosition } from "../utils/calculatePosition";
@@ -20,6 +20,7 @@ export interface BoardPageProps {
 function BoardPage({ boardId }: BoardPageProps) {
   const { isLoading, data: columns, error } = useColumns(boardId);
   const { mutate } = useMoveCard(boardId);
+  const { mutate: moveColumn } = useEditColumn(boardId);
   const queryClient = useQueryClient();
   const key = keys.columnsByBoard(boardId);
 
@@ -69,7 +70,45 @@ function BoardPage({ boardId }: BoardPageProps) {
         const finalColumns = dragRef.current;
         const { source } = event.operation;
 
-        if (event.canceled || !finalColumns || source?.type !== "card") {
+        if (event.canceled || !finalColumns || !source) {
+          setDrag(null);
+          return;
+        }
+
+        if (source.type === "column") {
+          const next = move(columns, event);
+          if (next === columns) {
+            setDrag(null);
+            return;
+          }
+
+          const columnIndex = next.findIndex((c) => c.id === source.id);
+          if (columnIndex === -1) {
+            setDrag(null);
+            return;
+          }
+
+          const newPosition = calculateNewDBPosition(
+            next.map((c) => c.position),
+            columnIndex,
+          );
+
+          queryClient.setQueryData<Column[]>(
+            key,
+            next.map((c) =>
+              c.id === source.id ? { ...c, position: newPosition } : c,
+            ),
+          );
+          setDrag(null);
+
+          moveColumn({
+            columnId: String(source.id),
+            column: { position: newPosition },
+          });
+          return;
+        }
+
+        if (source.type !== "card") {
           setDrag(null);
           return;
         }

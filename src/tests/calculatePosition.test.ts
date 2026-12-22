@@ -2,7 +2,6 @@ import { describe, expect, test } from "vitest";
 import calculateNewCardPosition, {
   calculateNewDBPosition,
 } from "../utils/calculatePosition";
-import type { Card } from "../card/types";
 
 describe("calculatePosition", () => {
   const cardsEmpty: number[] = [];
