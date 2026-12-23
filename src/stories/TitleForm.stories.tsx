@@ -11,6 +11,7 @@ export const ActionsData = {
 const meta = {
   component: TitleForm,
   title: "Title form",
+  excludeStories: /.*Data$/,
   args: {
     ...ActionsData,
     initialValue: "My title",

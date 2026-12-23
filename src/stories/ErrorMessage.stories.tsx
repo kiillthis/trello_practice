@@ -5,4 +5,4 @@ export default {
   component: ErrorMessage,
 };
 
-export const Sp = () => <ErrorMessage />;
+export const Default = () => <ErrorMessage />;

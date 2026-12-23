@@ -11,6 +11,7 @@ export const ActionsData = {
 const meta = {
   component: ConfirmDialog,
   title: "ConfirmDialog",
+  excludeStories: /.*Data$/,
   args: {
     ...ActionsData,
     text: "Are you sure to remove a card?",

@@ -1,5 +1,5 @@
 import EditableTitle from "../ui/EditableTitle";
-import type { Meta } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { fn } from "storybook/test";
 
@@ -10,6 +10,7 @@ export const ActionsData = {
 const meta = {
   component: EditableTitle,
   title: "Editable form",
+  excludeStories: /.*Data$/,
   args: {
     ...ActionsData,
     title: "My title",
@@ -17,3 +18,7 @@ const meta = {
 } satisfies Meta<typeof EditableTitle>;
 
 export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
