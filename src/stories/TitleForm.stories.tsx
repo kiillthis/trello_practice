@@ -1,0 +1,34 @@
+import TitleForm from "../ui/TitleForm";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { fn } from "storybook/test";
+
+export const ActionsData = {
+  onSubmit: fn(),
+  onClose: fn(),
+};
+
+const meta = {
+  component: TitleForm,
+  title: "Title form",
+  args: {
+    ...ActionsData,
+    initialValue: "My title",
+  },
+} satisfies Meta<typeof TitleForm>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const EmptyText: Story = {
+  args: {
+    initialValue: "",
+  },
+};
+
+export const LongText: Story = {
+  args: {
+    initialValue: "Quite long text to see how it looks like on the page",
+  },
+};

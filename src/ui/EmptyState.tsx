@@ -1,5 +1,5 @@
 function EmptyState() {
-  return <div></div>;
+  return <div>No data</div>;
 }
 
 export default EmptyState;
