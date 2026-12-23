@@ -23,3 +23,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const CardState: Story = {};
+
+export const LongText: Story = {
+  args: {
+    ...ActionsData,
+    text: "Are you sure to remove a card? Otherwise, you won't be able to restore and just loose it",
+  },
+};

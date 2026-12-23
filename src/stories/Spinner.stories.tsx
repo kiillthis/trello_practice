@@ -1,9 +1,15 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
 import Spinner from "../ui/Spinner";
+import type { ErrorMessage } from "react-hook-form";
 
-export default {
-  title: "Spinner",
-  excludeStories: /.*Data$/,
+const meta = {
   component: Spinner,
-};
+  title: "Loading spinner",
+  excludeStories: /.*Data$/,
+} satisfies Meta<typeof ErrorMessage>;
 
-export const Default = () => <Spinner />;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
