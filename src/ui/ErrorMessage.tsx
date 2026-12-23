@@ -1,5 +1,5 @@
 function ErrorMessage() {
-  return <div></div>;
+  return <div>Sorry, the error happened</div>;
 }
 
 export default ErrorMessage;
