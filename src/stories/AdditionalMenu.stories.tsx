@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import cardElementStyles from "../card/CardElement.module.css";
+import columnStyles from "../column/ColumnElement.module.css";
 
 import AdditionalMenu from "../ui/AdditionalMenu";
 import { fn } from "storybook/test";
@@ -13,6 +15,19 @@ const meta = {
   component: AdditionalMenu,
   title: "Additional menu",
   excludeStories: /.*Data$/,
+  decorators: [
+    (Story) => (
+      <div
+        className={columnStyles.columnElement}
+        style={{ width: "var(--column-width)" }}
+      >
+        <div className={cardElementStyles.card}>
+          <p>Task name</p>
+          <Story />
+        </div>
+      </div>
+    ),
+  ],
   args: {
     ...ActionsData,
   },

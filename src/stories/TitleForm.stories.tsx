@@ -1,7 +1,7 @@
 import TitleForm from "../ui/TitleForm";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-
 import { fn } from "storybook/test";
+import columnStyles from "../column/ColumnElement.module.css";
 
 export const ActionsData = {
   onSubmit: fn(),
@@ -12,6 +12,18 @@ const meta = {
   component: TitleForm,
   title: "Title form",
   excludeStories: /.*Data$/,
+  decorators: [
+    (Story) => (
+      <div
+        className={columnStyles.columnElement}
+        style={{ width: "var(--column-width)" }}
+      >
+        <div className={columnStyles.columnElementHeader}>
+          <Story />
+        </div>
+      </div>
+    ),
+  ],
   args: {
     ...ActionsData,
     initialValue: "My title",
