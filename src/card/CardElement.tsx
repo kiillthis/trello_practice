@@ -42,10 +42,6 @@ function CardElement({ card, boardId, index }: CardProps) {
           text={"Are you sure you want to remove the card?"}
           onSubmit={() => deleteCard(card.id)}
         />
-        {/* <EditableTitle
-          title={card.title}
-          onSubmit={(title) => mutate(buildNewCard(title))}
-        /> */}
       </li>
       {isOpen && (
         <CardModal

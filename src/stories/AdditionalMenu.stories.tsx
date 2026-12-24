@@ -27,7 +27,6 @@ export const Default: Story = {};
 
 export const LongText: Story = {
   args: {
-    ...ActionsData,
     text: "We added this title just to see if it overlap with other element and how it handles it",
   },
 };
