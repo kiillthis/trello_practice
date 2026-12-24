@@ -1,0 +1,39 @@
+import type { Decorator } from "@storybook/react-vite";
+import columnStyles from "../column/ColumnElement.module.css";
+import cardElementStyles from "../card/CardElement.module.css";
+
+export const InsideColumn: Decorator = (Story) {
+  return (
+    <div
+      className={columnStyles.columnElement}
+      style={{ width: "var(--column-width)" }}
+    >
+      <Story />
+    </div>
+  );
+}
+
+export const InsideCard: Decorator = (Story) => {
+    return (<div
+        className={columnStyles.columnElement}
+        style={{ width: "var(--column-width)" }}
+    >
+        <div className={cardElementStyles.card}>
+            <p>Task name</p>
+            <Story />
+        </div>
+    </div>)
+}
+
+
+export const InsideColumnHeader: Decorator = (Story) => {
+    return (<div
+        className={columnStyles.columnElement}
+        style={{ width: "var(--column-width)" }}
+    >
+        <div className={cardElementStyles.card}>
+            <p>Task name</p>
+            <Story />
+        </div>
+    </div>)
+}

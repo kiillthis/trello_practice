@@ -4,8 +4,11 @@ import columnStyles from "../column/ColumnElement.module.css";
 import addCardStyles from "../card/AddCard.module.css";
 import boardTabsStyles from "../board/BoardTabs.module.css";
 import addBoardStyles from "../board/AddBoard.module.css";
+import addColumnListStyles from "../column/ColumnList.module.css";
+import addColumnStyles from "../column/AddColumn.module.css";
 
 import { fn } from "storybook/test";
+import { createColumnDecorator, InsideColumn } from "./decorators";
 
 export const ActionsData = {
   onSubmit: fn(),
@@ -28,35 +31,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const DefaultCard: Story = {
-  decorators: [
-    (Story) => (
-      <div
-        className={columnStyles.columnElement}
-        style={{ width: "var(--column-width)" }}
-      >
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [InsideColumn],
 };
 
 export const OpenedAddCard: Story = {
-  decorators: [
-    (Story) => (
-      <div
-        className={columnStyles.columnElement}
-        style={{ width: "var(--column-width)" }}
-      >
-        <Story />
-      </div>
-    ),
-  ],
+  decorators: [InsideColumn],
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Add card" }));
   },
 };
 
-export const DefaultColumn: Story = {
+export const DefaultBoardAddTab: Story = {
   decorators: [
     (Story) => (
       <div className={boardTabsStyles.boardTabs}>
@@ -72,7 +57,7 @@ export const DefaultColumn: Story = {
   },
 };
 
-export const OpenedAddColumn: Story = {
+export const OpenedBoardAddTab: Story = {
   decorators: [
     (Story) => (
       <div className={boardTabsStyles.boardTabs}>
@@ -88,5 +73,40 @@ export const OpenedAddColumn: Story = {
   },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole("button", { name: "Add board" }));
+  },
+};
+
+export const DefaultAddColumn: Story = {
+  args: {
+    ...ActionsData,
+    className: addColumnStyles.addColumn,
+    saveEntityText: "Save column",
+    addEntityText: "Add column",
+  },
+  decorators: [
+    (Story) => (
+      <div className={addColumnListStyles.columnList}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+export const OpenedAddColumn: Story = {
+  args: {
+    ...ActionsData,
+    className: addColumnStyles.addColumn,
+    saveEntityText: "Save column",
+    addEntityText: "Add column",
+  },
+  decorators: [
+    (Story) => (
+      <div className={addColumnListStyles.columnList}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Add column" }));
   },
 };
