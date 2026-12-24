@@ -21,7 +21,7 @@ export const actionsData = {
 
 const meta = {
   component: CardModal,
-  title: "Card/CardModal",
+  title: "CardModal",
   excludeStories: /.*Data$/,
   args: {
     ...actionsData,

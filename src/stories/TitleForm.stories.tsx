@@ -1,7 +1,7 @@
 import TitleForm from "../ui/TitleForm";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-
 import { fn } from "storybook/test";
+import { InsideColumnHeader } from "./decorators";
 
 export const ActionsData = {
   onSubmit: fn(),
@@ -12,6 +12,7 @@ const meta = {
   component: TitleForm,
   title: "Title form",
   excludeStories: /.*Data$/,
+  decorators: [InsideColumnHeader],
   args: {
     ...ActionsData,
     initialValue: "My title",

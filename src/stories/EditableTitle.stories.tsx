@@ -2,6 +2,7 @@ import EditableTitle from "../ui/EditableTitle";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { fn } from "storybook/test";
+import { InsideColumnHeader } from "./decorators";
 
 export const ActionsData = {
   onSubmit: fn(),
@@ -11,6 +12,7 @@ const meta = {
   component: EditableTitle,
   title: "Editable form",
   excludeStories: /.*Data$/,
+  decorators: [InsideColumnHeader],
   args: {
     ...ActionsData,
     title: "My title",
@@ -21,12 +23,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const DefaultColumnName: Story = {};
 
-export const LongText: Story = {
+export const LongColumnName: Story = {
   args: {
-    ...ActionsData,
     title:
-      "We added this title just to see if it overlap with other element and how it handles it",
+      "We added this title just to see if it overlaps with other element and how it handles it",
   },
 };
