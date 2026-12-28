@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import BoardTab from "../board/BoardTab";
-import { InsideBoardTabs, InsideColumn } from "./decorators";
+import { InsideBoardTabs } from "./decorators";
 import {
   createStoryQueryClient,
   withQueryClient,
