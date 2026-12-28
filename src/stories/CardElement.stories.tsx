@@ -1,29 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import CardElement from "../card/CardElement";
-import type { Card } from "../card/types";
-import { mocked } from "storybook/test";
-import { editCard } from "../api/cards.ts";
-import { deleteCard } from "../api/cards.ts";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-
-const queryClient = new QueryClient();
-
-const cardFake: Card = {
-  id: "id",
-  title: "to learn react",
-  description: null,
-  due_date: null,
-  position: 0,
-  created_at: "date_created",
-  updated_at: "date_updated",
-  column_id: "column_id",
-};
+import { mocked, userEvent } from "storybook/test";
+import { editCard } from "../api/cards";
+import { deleteCard } from "../api/cards";
+import { InsideColumn, WithQueryClient } from "./decorators.tsx";
+import { fakeCard } from "./mockData";
 
 const meta = {
   component: CardElement,
   title: "Display card",
   args: {
-    card: cardFake,
+    card: fakeCard,
     boardId: "board-id",
     index: 1,
   },
@@ -31,11 +18,7 @@ const meta = {
     mocked(editCard).mockReset();
     mocked(deleteCard).mockReset();
   },
-  decorators: [
-    (Story) => (
-      <QueryClientProvider client={queryClient}>{Story()}</QueryClientProvider>
-    ),
-  ],
+  decorators: [InsideColumn, WithQueryClient],
 } satisfies Meta<typeof CardElement>;
 
 export default meta;
@@ -43,3 +26,28 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const DefaultCard: Story = {};
+
+export const LongText: Story = {
+  args: {
+    card: {
+      ...fakeCard,
+      title: "Long text to see how it looks like on the card view",
+    },
+  },
+};
+
+export const DeleteCard: Story = {
+  play: async ({ canvas }) => {
+    const deleteButton = await canvas.findByLabelText("Delete card");
+    const user = userEvent.setup();
+    await user.click(deleteButton);
+  },
+};
+
+export const EditCard: Story = {
+  play: async ({ canvas }) => {
+    const deleteButton = await canvas.findByText("to learn react");
+    const user = userEvent.setup();
+    await user.click(deleteButton);
+  },
+};

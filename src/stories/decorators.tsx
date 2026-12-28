@@ -3,6 +3,7 @@ import columnStyles from "../column/ColumnElement.module.css";
 import cardElementStyles from "../card/CardElement.module.css";
 import addColumnListStyles from "../column/ColumnList.module.css";
 import boardTabsStyles from "../board/BoardTabs.module.css";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 export const InsideColumn: Decorator = (Story) => {
   return (
@@ -55,5 +56,17 @@ export const InsideColumnList: Decorator = (Story) => {
     <div className={addColumnListStyles.columnList}>
       <Story />
     </div>
+  );
+};
+
+export const WithQueryClient: Decorator = (Story) => {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+      mutations: { retry: false },
+    },
+  });
+  return (
+    <QueryClientProvider client={queryClient}>{Story()}</QueryClientProvider>
   );
 };
