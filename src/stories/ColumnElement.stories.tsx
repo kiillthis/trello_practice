@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import ColumnElement from "../column/ColumnElement";
 import { InsideColumnList } from "./decorators";
 import { createStoryQueryClient, withQueryClient } from "./queryClient";
-import { fakeCard, fakeColumn } from "./mockData";
+import { fakeCards, fakeColumn, fakeColumns } from "./mockData";
 
 const queryClient = createStoryQueryClient();
 
@@ -10,7 +10,7 @@ const meta = {
   component: ColumnElement,
   title: "Display column",
   args: {
-    column: fakeColumn([fakeCard, fakeCard]),
+    column: fakeColumn(2, 3),
     boardId: "board-id",
     index: 1,
   },
@@ -25,20 +25,12 @@ export const Default: Story = {};
 
 export const EmptyColumn: Story = {
   args: {
-    column: fakeColumn([]),
+    column: fakeColumn(1, 0),
   },
 };
 
 export const FullColumn: Story = {
   args: {
-    column: fakeColumn([
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-    ]),
+    column: fakeColumn(1, 15),
   },
 };

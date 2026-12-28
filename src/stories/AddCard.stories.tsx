@@ -8,7 +8,6 @@ const queryClient = createStoryQueryClient();
 const meta = {
   component: AddCard,
   title: "AddCard",
-  excludeStories: /.*Data$/,
   args: {
     columnId: "columnId",
     newPosition: 0,

@@ -1,24 +1,43 @@
 import type { Card } from "../card/types";
 import type { Column } from "../column/types";
 
+const CREATED_AT = "2026-12-01T10:00:00Z";
+
 export const fakeCard: Card = {
-  id: "id",
+  id: "card-1",
   title: "to learn react",
   description: null,
   due_date: null,
-  position: 0,
-  created_at: "2026-12-01T10:00:00Z",
-  updated_at: "2026-12-01T10:00:00Z",
-  column_id: "column_id",
+  position: 1,
+  created_at: CREATED_AT,
+  updated_at: CREATED_AT,
+  column_id: "column-1",
 };
 
-export function fakeColumn(cards: Card[]): Column {
+export function fakeCards(count: number, columnId = "column-1"): Card[] {
+  return Array.from({ length: count }, (_, i) => ({
+    ...fakeCard,
+    id: `${columnId}-card-${i + 1}`,
+    title: `Card ${i + 1}`,
+    position: i + 1,
+    column_id: columnId,
+  }));
+}
+
+export function fakeColumn(index: number, cardCount = 0): Column {
+  const id = `column-${index}`;
   return {
-    id: "id",
-    title: "to do",
-    position: 0,
-    created_at: "2026-12-01T10:00:00Z",
-    updated_at: "2026-12-01T10:00:00Z",
-    cards: cards,
+    id,
+    title: `Column ${index}`,
+    position: index,
+    created_at: CREATED_AT,
+    updated_at: CREATED_AT,
+    cards: fakeCards(cardCount, id),
   };
+}
+
+export function fakeColumns(count: number, cardsPerColumn = 2): Column[] {
+  return Array.from({ length: count }, (_, i) =>
+    fakeColumn(i + 1, cardsPerColumn),
+  );
 }

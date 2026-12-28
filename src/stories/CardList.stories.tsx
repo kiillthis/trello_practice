@@ -2,16 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import CardList from "../card/CardList";
 import { InsideColumn } from "./decorators";
 import { createStoryQueryClient, withQueryClient } from "./queryClient";
-import { fakeCard } from "./mockData";
+import { fakeCards } from "./mockData";
 
 const queryClient = createStoryQueryClient();
 
 const meta = {
   component: CardList,
   title: "CardList",
-  excludeStories: /.*Data$/,
   args: {
-    cardList: [fakeCard],
+    cardList: fakeCards(3, "column_id"),
     boardId: "board-id",
   },
   decorators: [InsideColumn, withQueryClient(queryClient)],
@@ -31,27 +30,6 @@ export const EmptyList: Story = {
 
 export const FullList: Story = {
   args: {
-    cardList: [
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-      fakeCard,
-    ],
+    cardList: fakeCards(10, "columnd_id"),
   },
 };

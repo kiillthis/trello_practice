@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InsideBoardPage } from "./decorators";
 import { createStoryQueryClient, withQueryClient } from "./queryClient";
-import { fakeCard, fakeColumn } from "./mockData";
+import { fakeColumns } from "./mockData";
 import ColumnList from "../column/ColumnList";
 
 const queryClient = createStoryQueryClient();
@@ -9,13 +9,8 @@ const queryClient = createStoryQueryClient();
 const meta = {
   component: ColumnList,
   title: "ColumnList",
-  excludeStories: /.*Data$/,
   args: {
-    columns: [
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-    ],
+    columns: fakeColumns(3, 5),
     boardId: "board-id",
   },
   decorators: [InsideBoardPage, withQueryClient(queryClient)],
@@ -35,20 +30,6 @@ export const EmptyColumnList: Story = {
 
 export const FullColumnList: Story = {
   args: {
-    columns: [
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-      fakeColumn([fakeCard, fakeCard]),
-    ],
+    columns: fakeColumns(10, 3),
   },
 };

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import AddColumn from "../column/AddColumn";
-import { InsideBoardTabs } from "./decorators";
+import { InsideColumnList } from "./decorators";
 import { createStoryQueryClient, withQueryClient } from "./queryClient";
 
 const queryClient = createStoryQueryClient();
@@ -8,12 +8,11 @@ const queryClient = createStoryQueryClient();
 const meta = {
   component: AddColumn,
   title: "AddColumn",
-  excludeStories: /.*Data$/,
   args: {
     newPosition: 0,
     boardId: "board-id",
   },
-  decorators: [InsideBoardTabs, withQueryClient(queryClient)],
+  decorators: [InsideColumnList, withQueryClient(queryClient)],
 } satisfies Meta<typeof AddColumn>;
 
 export default meta;
