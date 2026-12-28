@@ -43,11 +43,15 @@ export function fakeColumns(count: number, cardsPerColumn = 2): Column[] {
   );
 }
 
-export function fakeBoard(boardId: string): Board {
-  return {
-    id: boardId,
-    title: "boardName",
-    created_at: CREATED_AT,
-    updated_at: CREATED_AT,
-  };
+export function fakeBoards(boardCount: number): Board[] {
+  const boards: Board[] = new Array();
+  for (let i = 0; i < boardCount; i++) {
+    boards.push({
+      id: "board-" + i,
+      title: "board-" + i,
+      created_at: CREATED_AT,
+      updated_at: CREATED_AT,
+    });
+  }
+  return boards;
 }
