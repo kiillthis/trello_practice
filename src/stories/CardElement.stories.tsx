@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import CardElement from "../card/CardElement";
 
-import { InsideColumn, withQueryClient } from "./decorators.tsx";
+import { InsideColumn } from "./decorators.tsx";
 import { fakeCard } from "./mockData";
-import { createStoryQueryClient } from "./queryClient.tsx";
+import { createStoryQueryClient, withQueryClient } from "./queryClient.tsx";
 
 const queryClient = createStoryQueryClient();
 
