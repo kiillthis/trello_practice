@@ -44,7 +44,7 @@ export function fakeColumns(count: number, cardsPerColumn = 2): Column[] {
 }
 
 export function fakeBoards(boardCount: number): Board[] {
-  const boards: Board[] = new Array();
+  const boards: Board[] = [];
   for (let i = 0; i < boardCount; i++) {
     boards.push({
       id: "board-" + i,

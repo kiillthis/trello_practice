@@ -6,7 +6,6 @@ import {
 } from "./providers";
 import { fakeBoards } from "./mockData";
 import BoardTabs from "../board/BoardTabs";
-import type { Board } from "../board/types";
 
 const queryClient = createStoryQueryClient();
 
