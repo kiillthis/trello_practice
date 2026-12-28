@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import ColumnElement from "../column/ColumnElement";
 import { InsideColumnList } from "./decorators";
 import { createStoryQueryClient, withQueryClient } from "./queryClient";
-import { fakeCards, fakeColumn, fakeColumns } from "./mockData";
+import { fakeColumn } from "./mockData";
 
 const queryClient = createStoryQueryClient();
 
