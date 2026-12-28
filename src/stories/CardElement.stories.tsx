@@ -1,17 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import CardElement from "../card/CardElement";
 
-import { InsideColumn } from "./decorators.tsx";
+import { InsideColumn, withQueryClient } from "./decorators.tsx";
 import { fakeCard } from "./mockData";
-import { QueryClient } from "@tanstack/react-query";
 import { createStoryQueryClient } from "./queryClient.tsx";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: { retry: false },
-    mutations: { retry: false },
-  },
-});
+const queryClient = createStoryQueryClient();
 
 const meta = {
   component: CardElement,
@@ -21,7 +15,7 @@ const meta = {
     boardId: "board-id",
     index: 1,
   },
-  decorators: [InsideColumn, createStoryQueryClient(queryClient)],
+  decorators: [InsideColumn, withQueryClient(queryClient)],
 } satisfies Meta<typeof CardElement>;
 
 export default meta;

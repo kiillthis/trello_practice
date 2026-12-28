@@ -1,10 +1,10 @@
-import type { Decorator } from "@storybook/react-vite";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient } from "@tanstack/react-query";
 
-export function createStoryQueryClient(client: QueryClient): Decorator {
-  return (Story) => (
-    <QueryClientProvider client={client}>
-      <Story />
-    </QueryClientProvider>
-  );
+export function createStoryQueryClient() {
+  return new QueryClient({
+    defaultOptions: {
+      queries: { retry: false },
+      mutations: { retry: false },
+    },
+  });
 }
