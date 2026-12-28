@@ -59,14 +59,10 @@ export const InsideColumnList: Decorator = (Story) => {
   );
 };
 
-export const WithQueryClient: Decorator = (Story) => {
-  const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false },
-    },
-  });
-  return (
-    <QueryClientProvider client={queryClient}>{Story()}</QueryClientProvider>
+export function withQueryClient(client: QueryClient): Decorator {
+  return (Story) => (
+    <QueryClientProvider client={client}>
+      <Story />
+    </QueryClientProvider>
   );
-};
+}

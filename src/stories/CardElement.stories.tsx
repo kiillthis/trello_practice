@@ -1,10 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import CardElement from "../card/CardElement";
-import { mocked, userEvent } from "storybook/test";
-import { editCard } from "../api/cards";
-import { deleteCard } from "../api/cards";
-import { InsideColumn, WithQueryClient } from "./decorators.tsx";
+
+import { InsideColumn, withQueryClient } from "./decorators.tsx";
 import { fakeCard } from "./mockData";
+import { QueryClient } from "@tanstack/react-query";
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { retry: false },
+    mutations: { retry: false },
+  },
+});
 
 const meta = {
   component: CardElement,
@@ -14,11 +20,7 @@ const meta = {
     boardId: "board-id",
     index: 1,
   },
-  beforeEach: () => {
-    mocked(editCard).mockReset();
-    mocked(deleteCard).mockReset();
-  },
-  decorators: [InsideColumn, WithQueryClient],
+  decorators: [InsideColumn, withQueryClient(queryClient)],
 } satisfies Meta<typeof CardElement>;
 
 export default meta;
@@ -36,18 +38,18 @@ export const LongText: Story = {
   },
 };
 
-export const DeleteCard: Story = {
-  play: async ({ canvas }) => {
+export const DeleteConfirmOpened: Story = {
+  play: async ({ canvas, userEvent }) => {
     const deleteButton = await canvas.findByLabelText("Delete card");
-    const user = userEvent.setup();
-    await user.click(deleteButton);
+    await userEvent.click(deleteButton);
   },
 };
 
-export const EditCard: Story = {
-  play: async ({ canvas }) => {
-    const deleteButton = await canvas.findByText("to learn react");
-    const user = userEvent.setup();
-    await user.click(deleteButton);
+export const EditOpened: Story = {
+  play: async ({ canvas, userEvent }) => {
+    const editButton = await canvas.getByRole("button", {
+      name: fakeCard.title,
+    });
+    await userEvent.click(editButton);
   },
 };
