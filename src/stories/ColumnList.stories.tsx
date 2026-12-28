@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { InsideBoardPage } from "./decorators";
-import { createStoryQueryClient, withQueryClient } from "./queryClient";
+import { createStoryQueryClient, withQueryClient } from "./providers";
 import { fakeColumns } from "./mockData";
 import ColumnList from "../column/ColumnList";
 

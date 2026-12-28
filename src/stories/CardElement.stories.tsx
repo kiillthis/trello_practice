@@ -3,7 +3,7 @@ import CardElement from "../card/CardElement";
 
 import { InsideColumn } from "./decorators.tsx";
 import { fakeCard } from "./mockData";
-import { createStoryQueryClient, withQueryClient } from "./queryClient.tsx";
+import { createStoryQueryClient, withQueryClient } from "./providers.tsx";
 
 const queryClient = createStoryQueryClient();
 

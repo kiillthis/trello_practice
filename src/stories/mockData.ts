@@ -1,3 +1,4 @@
+import type { Board } from "../board/types";
 import type { Card } from "../card/types";
 import type { Column } from "../column/types";
 
@@ -40,4 +41,17 @@ export function fakeColumns(count: number, cardsPerColumn = 2): Column[] {
   return Array.from({ length: count }, (_, i) =>
     fakeColumn(i + 1, cardsPerColumn),
   );
+}
+
+export function fakeBoards(boardCount: number): Board[] {
+  const boards: Board[] = [];
+  for (let i = 0; i < boardCount; i++) {
+    boards.push({
+      id: "board-" + i,
+      title: "board-" + i,
+      created_at: CREATED_AT,
+      updated_at: CREATED_AT,
+    });
+  }
+  return boards;
 }
