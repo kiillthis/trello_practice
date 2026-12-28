@@ -1,15 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { fn } from "storybook/test";
 import AddCard from "../card/AddCard";
 import { InsideColumn } from "./decorators";
 import { createStoryQueryClient, withQueryClient } from "./queryClient";
 
 const queryClient = createStoryQueryClient();
-
-export const actionsData = {
-  onClose: fn(),
-  onSubmit: fn(),
-};
 
 const meta = {
   component: AddCard,
