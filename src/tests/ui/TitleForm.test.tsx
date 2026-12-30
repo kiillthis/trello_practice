@@ -45,7 +45,6 @@ describe("TitleForm tests", () => {
     expect(input).toHaveValue("Old name");
   });
 });
-
 function renderForm() {
   const onSubmit = vi.fn();
   const onClose = vi.fn();

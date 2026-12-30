@@ -7,22 +7,22 @@ describe("AddComponent tests", () => {
   test("Click opens a form", async () => {
     const { openBtn } = renderForm();
     let input = screen.queryByRole("textbox");
-    let addBtn = screen.queryByRole("button", {
+    let saveBtn = screen.queryByRole("button", {
       name: "Save text",
     });
 
     expect(input).not.toBeInTheDocument();
-    expect(addBtn).not.toBeInTheDocument();
+    expect(saveBtn).not.toBeInTheDocument();
 
     await userEvent.click(openBtn);
 
     input = screen.getByRole("textbox");
-    addBtn = screen.getByRole("button", {
+    saveBtn = screen.getByRole("button", {
       name: "Save text",
     });
 
     expect(input).toBeInTheDocument();
-    expect(addBtn).toBeInTheDocument();
+    expect(saveBtn).toBeInTheDocument();
   });
 
   test("Enter sends request with trim", async () => {
@@ -34,6 +34,8 @@ describe("AddComponent tests", () => {
 
     await userEvent.type(input, "  New title  {Enter}");
     expect(onSubmit).toHaveBeenCalledWith("New title");
+
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   test("Empty field is not sent", async () => {
@@ -47,19 +49,19 @@ describe("AddComponent tests", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  test("Escase closes the form", async () => {
+  test("Escape closes the form", async () => {
     const { openBtn, onSubmit } = renderForm();
     await userEvent.click(openBtn);
 
     await userEvent.keyboard("{Escape}");
 
     const input = screen.queryByRole("textbox");
-    const addBtn = screen.queryByRole("button", {
+    const saveBtn = screen.queryByRole("button", {
       name: "Save text",
     });
 
     expect(input).not.toBeInTheDocument();
-    expect(addBtn).not.toBeInTheDocument();
+    expect(saveBtn).not.toBeInTheDocument();
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
