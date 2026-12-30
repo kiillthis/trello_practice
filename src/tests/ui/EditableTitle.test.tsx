@@ -4,11 +4,11 @@ import { describe, expect, test, vi } from "vitest";
 import EditableTitle from "../../ui/EditableTitle";
 
 describe("EditableTitle tests", () => {
-  test("Initial fitle is present", async () => {
+  test("Initial title is present", async () => {
     renderForm();
-    const form = screen.queryByRole("form");
+    const textbox = screen.queryByRole("textbox");
     const title = screen.queryByText("Old name");
-    expect(form).not.toBeInTheDocument();
+    expect(textbox).not.toBeInTheDocument();
     expect(title).toBeInTheDocument();
   });
 
@@ -27,16 +27,20 @@ describe("EditableTitle tests", () => {
     await userEvent.clear(input);
     await userEvent.type(input, "New name{Enter}");
     expect(onSubmit).toHaveBeenCalledWith("New name");
+    expect(onSubmit).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   test("Escape shows title again", async () => {
-    renderForm();
+    const { onSubmit } = renderForm();
 
     await userEvent.click(screen.getByText("Old name"));
     const input = screen.getByRole("textbox");
     await userEvent.clear(input);
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByText("Old name")).toBeInTheDocument();
+    expect(screen.getByText("Old name")).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 });
 
