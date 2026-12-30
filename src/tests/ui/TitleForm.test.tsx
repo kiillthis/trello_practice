@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, test, vi } from "vitest";
-import TitleForm from "../../../ui/TitleForm";
+import TitleForm from "../../ui/TitleForm";
 
 describe("TitleForm tests", () => {
   test("Submits trimmed title on Enter", async () => {

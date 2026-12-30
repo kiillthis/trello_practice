@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import {
   calculateNewDBPosition,
   calculatePosition,
-} from "../../../utils/calculatePosition";
+} from "../../utils/calculatePosition";
 
 describe("calculatePosition", () => {
   const cardsEmpty: number[] = [];

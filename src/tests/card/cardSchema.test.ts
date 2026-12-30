@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { createCardSchema } from "../../../card/cardSchema";
-import type { Card } from "../../../card/types";
+import { createCardSchema } from "../../card/cardSchema";
+import type { Card } from "../../card/types";
 
 describe("Card schema tests", () => {
   test("Successful update", () => {
