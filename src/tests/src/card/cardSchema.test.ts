@@ -1,48 +1,82 @@
 import { describe, expect, test } from "vitest";
 import { createCardSchema } from "../../../card/cardSchema";
 import type { Card } from "../../../card/types";
-import { z } from "zod";
 
-const schema = createCardSchema();
+describe("Card schema tests", () => {
+  test("Successful update", () => {
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
 
-type EditCard = Partial<Card>;
+    const result = createCardSchema(card).safeParse({
+      title: "new card name",
+      due_date: getDate(2),
+      description: "new description",
+    });
 
-describe("Card scheme tests", () => {
+    expect(result.success).toBe(true);
+  });
+
   test("Only spaces in the title", () => {
-    const invalidData: EditCard = {
-      title: "    ",
-      due_date: getDate(7),
-    };
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
 
-    testData(invalidData, "Title is required");
+    const result = createCardSchema(card).safeParse({
+      title: "   ",
+      due_date: getDate(),
+      description: "description",
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe("Title is required");
   });
 
   test("Empty title", () => {
-    const invalidData: EditCard = {
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
+
+    const result = createCardSchema(card).safeParse({
       title: "",
-      due_date: getDate(7),
-      description: "description",
-    };
-
-    testData(invalidData, "Title is required");
-  });
-  test("Expired due date", () => {
-    const invalidData: EditCard = {
-      title: "title",
-      due_date: getDate(-5),
-      description: "description",
-    };
-
-    testData(invalidData, "Due date cannot be in the past");
-  });
-  test("Due date is today", () => {
-    const invalidData: EditCard = {
-      title: "title",
       due_date: getDate(),
       description: "description",
-    };
+    });
 
-    testData(invalidData, "Due date cannot be in the past");
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe("Title is required");
+  });
+
+  test("Expired due date", () => {
+    const card = { title: "card name" } as Card;
+
+    const result = createCardSchema(card).safeParse({
+      title: "   new name  ",
+      due_date: getDate(-1),
+      description: "description",
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe(
+      "Due date cannot be in the past",
+    );
+  });
+  test("Due date is today", () => {
+    const card = { title: "card name" } as Card;
+
+    const result = createCardSchema(card).safeParse({
+      title: "   new name  ",
+      due_date: getDate(),
+      description: "description",
+    });
+
+    expect(result.success).toBe(true);
   });
 
   test("Overdue but unchanged due date is valid", () => {
@@ -57,17 +91,43 @@ describe("Card scheme tests", () => {
 
     expect(result.success).toBe(true);
   });
-});
 
-function testData(input: EditCard, expectedErrorText: string) {
-  try {
-    schema.parse(input);
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      expect(error.issues[0].message).toBe(expectedErrorText);
-    }
-  }
-}
+  test("Null for description", () => {
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
+
+    const result = createCardSchema(card).safeParse({
+      title: "title",
+      description: null,
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe(
+      "Description must have at least 4 characters",
+    );
+  });
+
+  test("Short description", () => {
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
+
+    const result = createCardSchema(card).safeParse({
+      title: "title",
+      description: "des",
+    });
+
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].message).toBe(
+      "Description must have at least 4 characters",
+    );
+  });
+});
 
 function getDate(offset = 0) {
   const d = new Date();

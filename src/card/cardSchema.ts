@@ -18,7 +18,7 @@ export function createCardSchema(card?: Card) {
       .string()
       .nullish()
       .transform((s) => (s?.trim() ? s : null))
-      .refine((s) => s === null || s.length >= 4, {
+      .refine((s) => (s === null ? !card?.description : s.length >= 4), {
         message: "Description must have at least 4 characters",
       }),
     due_date: z
