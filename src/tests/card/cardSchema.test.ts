@@ -17,6 +17,9 @@ describe("Card schema tests", () => {
     });
 
     expect(result.success).toBe(true);
+    expect(result.data?.title).toBe("new card name");
+    expect(result.data?.description).toBe("new description");
+    expect(result.data?.due_date).toBe(getDate(2));
   });
 
   test("Only spaces in the title", () => {
@@ -53,6 +56,23 @@ describe("Card schema tests", () => {
     expect(result.error?.issues[0].message).toBe("Title is required");
   });
 
+  test("Trim title", () => {
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
+
+    const result = createCardSchema(card).safeParse({
+      title: " new name  ",
+      due_date: getDate(),
+      description: "description",
+    });
+
+    expect(result.success).toBe(true);
+    expect(result.data?.title).toBe("new name");
+  });
+
   test("Expired due date", () => {
     const card = { title: "card name" } as Card;
 
@@ -71,7 +91,7 @@ describe("Card schema tests", () => {
     const card = { title: "card name" } as Card;
 
     const result = createCardSchema(card).safeParse({
-      title: "   new name  ",
+      title: "new name",
       due_date: getDate(),
       description: "description",
     });
@@ -104,10 +124,7 @@ describe("Card schema tests", () => {
       description: null,
     });
 
-    expect(result.success).toBe(false);
-    expect(result.error?.issues[0].message).toBe(
-      "Description must have at least 4 characters",
-    );
+    expect(result.success).toBe(true);
   });
 
   test("Short description", () => {
@@ -126,6 +143,33 @@ describe("Card schema tests", () => {
     expect(result.error?.issues[0].message).toBe(
       "Description must have at least 4 characters",
     );
+  });
+
+  test("Null description", () => {
+    const card = {
+      title: "card name",
+      due_date: getDate(5),
+      description: "description",
+    } as Card;
+
+    const result = createCardSchema(card).safeParse({
+      title: "title",
+      description: null,
+    });
+
+    expect(result.success).toBe(true);
+  });
+
+  test("Null fields", () => {
+    const result = createCardSchema().safeParse({
+      title: "title",
+      description: "",
+      due_date: "",
+    });
+
+    expect(result.success).toBe(true);
+    expect(result.data?.description).toBeNull();
+    expect(result.data?.due_date).toBeNull();
   });
 });
 
