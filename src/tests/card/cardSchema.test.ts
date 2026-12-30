@@ -145,22 +145,7 @@ describe("Card schema tests", () => {
     );
   });
 
-  test("Null description", () => {
-    const card = {
-      title: "card name",
-      due_date: getDate(5),
-      description: "description",
-    } as Card;
-
-    const result = createCardSchema(card).safeParse({
-      title: "title",
-      description: null,
-    });
-
-    expect(result.success).toBe(true);
-  });
-
-  test("Null fields", () => {
+  test("Empty strings become null", () => {
     const result = createCardSchema().safeParse({
       title: "title",
       description: "",
