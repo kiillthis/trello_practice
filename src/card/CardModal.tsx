@@ -2,44 +2,20 @@ import { createPortal } from "react-dom";
 import styles from "./CardModal.module.css";
 import type { Card } from "./types";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { EditCard } from "../api/cards";
+import {
+  createCardSchema,
+  type FormInput,
+  type FormOutput,
+} from "./cardSchema";
 
 interface CardModalProps {
   onClose: () => void;
   onSubmit: (newCard: EditCard) => void;
   card: Card;
 }
-
-const todayString = () => {
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-};
-
-const createSchema = (card?: Card) =>
-  z.object({
-    title: z.string().trim().min(1, "Title is required"),
-    description: z
-      .string()
-      .nullish()
-      .transform((s) => (s?.trim() ? s : null))
-      .refine((s) => s === null || s.length >= 4, {
-        message: "Description must have at least 4 characters",
-      }),
-    due_date: z
-      .string()
-      .nullish()
-      .transform((s) => (s ? s : null))
-      .refine((s) => s === null || s === card?.due_date || s >= todayString(), {
-        message: "Due date cannot be in the past",
-      }),
-  });
-
-type CardSchema = ReturnType<typeof createSchema>;
-type FormInput = z.input<CardSchema>;
-type FormOutput = z.output<CardSchema>;
 
 function CardModal({ onClose, card, onSubmit }: CardModalProps) {
   const {
@@ -48,7 +24,7 @@ function CardModal({ onClose, card, onSubmit }: CardModalProps) {
     formState: { errors },
   } = useForm<FormInput, unknown, FormOutput>({
     mode: "onChange",
-    resolver: zodResolver(createSchema(card)),
+    resolver: zodResolver(createCardSchema(card)),
     defaultValues: {
       title: card?.title ?? "",
       description: card?.description ?? "",

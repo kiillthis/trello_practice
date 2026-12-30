@@ -3,7 +3,7 @@ import type { Column } from "./types";
 import styles from "./ColumnElement.module.css";
 import EditableTitle from "../ui/EditableTitle";
 import AddCard from "../card/AddCard";
-import calculateNewCardPosition from "../utils/calculatePosition";
+import { calculatePosition } from "../utils/calculatePosition";
 import { useEditColumn } from "../hooks/columnHooks";
 import AdditionalMenu from "../ui/AdditionalMenu";
 import { useDeleteColumn } from "../hooks/columnHooks";
@@ -51,9 +51,7 @@ function ColumnElement({ column, boardId, index }: ColumnProps) {
       <CardList cardList={column.cards} boardId={boardId} />
       <AddCard
         columnId={column.id}
-        newPosition={calculateNewCardPosition(
-          column.cards.map((c) => c.position),
-        )}
+        newPosition={calculatePosition(column.cards.map((c) => c.position))}
         boardId={boardId}
       />
     </div>
