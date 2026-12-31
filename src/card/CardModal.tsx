@@ -55,8 +55,7 @@ function CardModal({ onClose, card, onSubmit }: CardModalProps) {
         onSubmit={handleSubmit(saveChanges)}
       >
         <label>
-          {card.title}
-
+          Title
           <input {...register("title")} />
         </label>
         {errors.title && <span>{errors.title.message}</span>}
@@ -68,6 +67,7 @@ function CardModal({ onClose, card, onSubmit }: CardModalProps) {
         {errors.description && <span>{errors.description.message}</span>}
 
         <label>
+          Due date
           <input type="date" {...register("due_date")} />
         </label>
         {errors.due_date && <span>{errors.due_date.message}</span>}
