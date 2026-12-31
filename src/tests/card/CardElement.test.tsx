@@ -1,9 +1,9 @@
 import { screen, waitFor } from "@testing-library/react";
-import { userEvent } from "storybook/test";
 import { deleteCard, editCard } from "../../api/cards";
 import CardElement from "../../card/CardElement";
 import { fakeCard } from "../../stories/mockData";
 import { renderWithProviders } from "../renderWithProviders";
+import userEvent from "@testing-library/user-event";
 
 vi.mock("../../api/supabase", () => ({ supabase: {} }));
 vi.mock("../../api/cards");
