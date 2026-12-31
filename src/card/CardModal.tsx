@@ -54,17 +54,24 @@ function CardModal({ onClose, card, onSubmit }: CardModalProps) {
         aria-label="Save editing"
         onSubmit={handleSubmit(saveChanges)}
       >
-        <p>{card.title}</p>
-        <input {...register("title")} />
+        <label>
+          {card.title}
+
+          <input {...register("title")} />
+        </label>
         {errors.title && <span>{errors.title.message}</span>}
 
-        <label>Description</label>
-        <input {...register("description")} />
+        <label>
+          Description
+          <input {...register("description")} />
+        </label>
         {errors.description && <span>{errors.description.message}</span>}
 
-        <input type="date" {...register("due_date")} />
+        <label>
+          <input type="date" {...register("due_date")} />
+        </label>
         {errors.due_date && <span>{errors.due_date.message}</span>}
-        <button type="submit">Edit</button>
+        <button type="submit">Save</button>
         <button type="button" autoFocus onClick={onClose}>
           Cancel
         </button>
