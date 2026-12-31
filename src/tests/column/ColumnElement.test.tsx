@@ -4,9 +4,18 @@ import userEvent from "@testing-library/user-event";
 import ColumnElement from "../../column/ColumnElement";
 import { fakeColumn } from "../../stories/mockData";
 import { deleteColumn, editColumn } from "../../api/columns";
+import "@testing-library/jest-dom/vitest";
 
 vi.mock("../../api/supabase", () => ({ supabase: {} }));
 vi.mock("../../api/columns");
+
+vi.mock("@dnd-kit/react/sortable", () => ({
+  useSortable: () => ({
+    ref: () => {},
+    handleRef: () => {},
+    isDragging: false,
+  }),
+}));
 
 describe("ColumnElement tests", () => {
   beforeEach(() => vi.clearAllMocks());
