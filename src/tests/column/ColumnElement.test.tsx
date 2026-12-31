@@ -32,14 +32,16 @@ describe("ColumnElement tests", () => {
       <ColumnElement column={column} boardId="board-1" index={0} />,
     );
 
-    await userEvent.click(screen.getByRole("button", { name: column.title }));
-    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+    await userEvent.click(screen.getByText(column.title));
+    const input = screen.getByRole("textbox");
+    await userEvent.clear(input);
+    await userEvent.type(input, "New title{Enter}");
 
     await waitFor(() =>
       expect(editColumn).toHaveBeenCalledWith(
         {
           column: {
-            title: column.title,
+            title: "New title",
           },
           columnId: column.id,
         },
