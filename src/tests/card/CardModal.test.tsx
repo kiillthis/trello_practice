@@ -5,11 +5,14 @@ import CardModal from "../../card/CardModal";
 import { fakeCard } from "../../stories/mockData";
 import type { Card } from "../../card/types";
 
-describe("", () => {
+describe("Card Modal tests", () => {
   test("Card modal has initial values", async () => {
-    const card = fakeCard;
-    card.description = "description";
-    card.due_date = "2026-12-01";
+    const card = {
+      ...fakeCard,
+      description: "description",
+      due_date: "2026-12-01",
+    };
+
     const { titleInput, descriptionInput, dueDateInput } = renderForm(card);
     expect(titleInput).toHaveValue(card.title);
     expect(descriptionInput).toHaveValue(card.description);
@@ -17,7 +20,7 @@ describe("", () => {
   });
 
   test("Empty title has an error", async () => {
-    const card = fakeCard;
+    const card = { ...fakeCard };
     const { titleInput, onSubmit } = renderForm(card);
 
     await userEvent.clear(titleInput);
@@ -28,11 +31,11 @@ describe("", () => {
   });
 
   test("Successful saving", async () => {
-    const card = fakeCard;
+    const card = { ...fakeCard };
     const { titleInput, onSubmit, onClose } = renderForm(card);
 
     await userEvent.clear(titleInput);
-    await userEvent.type(titleInput, "New name");
+    await userEvent.type(titleInput, "   New name  ");
     await userEvent.click(screen.getByRole("button", { name: "Save" }));
 
     await waitFor(() =>
@@ -49,7 +52,7 @@ describe("", () => {
   });
 
   test("Cancel closes without saving", async () => {
-    const card = fakeCard;
+    const card = { ...fakeCard };
     const { onClose, onSubmit } = renderForm(card);
     await userEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(onClose).toHaveBeenCalledTimes(1);
@@ -57,7 +60,7 @@ describe("", () => {
   });
 
   test("Escape closes", async () => {
-    const card = fakeCard;
+    const card = { ...fakeCard };
     const { titleInput, onClose, onSubmit } = renderForm(card);
     await userEvent.clear(titleInput);
     await userEvent.type(titleInput, "New name {Escape}");
@@ -66,12 +69,22 @@ describe("", () => {
   });
 
   test("Click on background closes the modal", async () => {
-    const card = fakeCard;
-    const { onSubmit } = renderForm(card);
-    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
-    await userEvent.click(document.body);
-    expect(screen.getByRole("button", { name: "Cancel" })).toBeInTheDocument();
+    const { onClose, onSubmit } = renderForm({ ...fakeCard });
+    const form = screen.getByRole("form", { name: "Save editing" });
+
+    await userEvent.click(form.parentElement!);
+
+    expect(onClose).toHaveBeenCalledTimes(1);
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test("Click on the form does not close the modal", async () => {
+    const { onClose } = renderForm({ ...fakeCard });
+    const form = screen.getByRole("form", { name: "Save editing" });
+
+    await userEvent.click(form);
+
+    expect(onClose).not.toHaveBeenCalled();
   });
 });
 
