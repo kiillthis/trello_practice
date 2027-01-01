@@ -1,6 +1,4 @@
 import { renderHook, waitFor } from "@testing-library/react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import type { ReactNode } from "react";
 import { useBoards, useCreateBoard } from "../../hooks/boardHooks";
 import { createBoard, getBoards } from "../../api/boards";
 import { fakeBoards } from "../../stories/mockData";
