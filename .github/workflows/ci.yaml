@@ -19,5 +19,7 @@ jobs:
         run: npm ci
       - name: Checks the code against the lint rules
         run: npm run lint
+      - name: Run Tests
+        run: npm test
       - name: Build React App
         run: npm run build
