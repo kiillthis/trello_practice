@@ -4,7 +4,6 @@ import { createWrapper } from "../createWrapper";
 import { fakeBoards } from "../../stories/mockData";
 
 describe("board hooks in MSW", () => {
-  beforeEach(() => vi.clearAllMocks());
   const boardsExpected = fakeBoards(3);
 
   test("useBoards returns boards from the API", async () => {
