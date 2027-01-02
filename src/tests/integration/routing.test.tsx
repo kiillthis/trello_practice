@@ -31,7 +31,19 @@ describe("Integration test for board", () => {
     );
   });
 
-  test("Check redirection to not found when booard id is not correct", () => {});
+  test("Check redirection to not found when board id is not correct", async () => {
+    renderWithProviders(<AppRoutes />, { route: "/board/randomId" });
 
-  test("Check rediction to not found when unknown endpoint", () => {});
+    await waitFor(() =>
+      expect(screen.getByText("Not found")).toBeInTheDocument(),
+    );
+  });
+
+  test("Check rediction to not found when unknown endpoint", async () => {
+    renderWithProviders(<AppRoutes />, { route: "/unknownEndpoint" });
+
+    await waitFor(() =>
+      expect(screen.getByText("Not found")).toBeInTheDocument(),
+    );
+  });
 });
