@@ -1,7 +1,7 @@
 import {
   getCardDropResult,
   getColumnDropPosition,
-} from "../../utils/dragResult";
+} from "../../utils/dragResults";
 import { fakeColumn } from "../../stories/mockData";
 import type { Column } from "../../column/types";
 
