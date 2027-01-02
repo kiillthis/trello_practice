@@ -5,13 +5,13 @@ import { move } from "@dnd-kit/helpers";
 import { useColumns, useEditColumn } from "../hooks/columnHooks";
 import { useMoveCard } from "../hooks/cardHooks";
 import { keys } from "../api/keys";
-import { calculateNewDBPosition } from "../utils/calculatePosition";
 import type { Column } from "../column/types";
 import ColumnList from "../column/ColumnList";
 import ErrorMessage from "../ui/ErrorMessage";
 import EmptyState from "../ui/EmptyState";
 import Spinner from "../ui/Spinner";
 import styles from "./BoardPage.module.css";
+import { getCardDropResult, getColumnDropPosition } from "../utils/dragResults";
 
 export interface BoardPageProps {
   boardId: string;
@@ -77,21 +77,15 @@ function BoardPage({ boardId }: BoardPageProps) {
 
         if (source.type === "column") {
           const next = move(columns, event);
-          if (next === columns) {
+          const newPosition =
+            next === columns
+              ? null
+              : getColumnDropPosition(next, String(source.id));
+
+          if (newPosition === null) {
             setDrag(null);
             return;
           }
-
-          const columnIndex = next.findIndex((c) => c.id === source.id);
-          if (columnIndex === -1) {
-            setDrag(null);
-            return;
-          }
-
-          const newPosition = calculateNewDBPosition(
-            next.map((c) => c.position),
-            columnIndex,
-          );
 
           queryClient.setQueryData<Column[]>(
             key,
@@ -100,7 +94,6 @@ function BoardPage({ boardId }: BoardPageProps) {
             ),
           );
           setDrag(null);
-
           moveColumn({
             columnId: String(source.id),
             column: { position: newPosition },
@@ -113,50 +106,35 @@ function BoardPage({ boardId }: BoardPageProps) {
           return;
         }
 
-        const targetCol = finalColumns.find((column) =>
-          column.cards.some((c) => c.id === source.id),
+        const result = getCardDropResult(
+          columns,
+          finalColumns,
+          String(source.id),
         );
-        const originalCol = columns.find((column) =>
-          column.cards.some((c) => c.id === source.id),
-        );
-        if (!targetCol || !originalCol) {
+        if (!result) {
           setDrag(null);
           return;
         }
-
-        const cardIndex = targetCol.cards.findIndex((c) => c.id === source.id);
-        const originalIndex = originalCol.cards.findIndex(
-          (c) => c.id === source.id,
-        );
-
-        if (targetCol.id === originalCol.id && cardIndex === originalIndex) {
-          setDrag(null);
-          return;
-        }
-
-        const newPosition = calculateNewDBPosition(
-          targetCol.cards.map((c) => c.position),
-          cardIndex,
-        );
 
         queryClient.setQueryData<Column[]>(
           key,
           finalColumns.map((column) =>
-            column.id !== targetCol.id
+            column.id !== result.columnId
               ? column
               : {
                   ...column,
                   cards: column.cards.map((c) =>
-                    c.id === source.id ? { ...c, position: newPosition } : c,
+                    c.id === source.id
+                      ? { ...c, position: result.position }
+                      : c,
                   ),
                 },
           ),
         );
         setDrag(null);
-
         mutate({
           cardId: String(source.id),
-          card: { position: newPosition, column_id: targetCol.id },
+          card: { position: result.position, column_id: result.columnId },
         });
       }}
     >
